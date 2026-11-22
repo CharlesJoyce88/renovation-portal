@@ -174,6 +174,37 @@ dialog::backdrop{background:rgba(10,14,16,.55)}
 .md pre{background:var(--chip);padding:10px;border-radius:6px;overflow-x:auto}
 .md table{min-width:0}
 .list1{display:grid;gap:10px;max-width:860px}
+/* Ideas */
+.rooms{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+@media (max-width:520px){.rooms{grid-template-columns:1fr 1fr;gap:10px}.rooms .room-tile .collage{height:110px;flex-basis:110px}.rooms .room-tile .rt-name b{font-size:16px}.board{columns:2 150px;column-gap:8px}.idea .body{padding:7px 8px 8px;font-size:13px}}
+.room-tile{background:var(--surface);border:1px solid var(--line);border-radius:3px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;color:var(--ink);font:inherit}
+.room-tile:hover{border-color:var(--accent)}
+.room-tile .collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;height:150px;background:var(--chip);overflow:hidden;flex:0 0 150px}
+.room-tile .collage > *{min-width:0;min-height:0}
+.room-tile .collage.one{grid-template-columns:1fr;grid-template-rows:1fr}
+.room-tile .collage img,.room-tile .collage video{width:100%;height:100%;object-fit:cover;display:block}
+.room-tile .collage .first{grid-row:span 2}
+.room-tile .collage .rt-empty{grid-column:1/-1;grid-row:1/-1;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.room-tile .rt-name{padding:9px 11px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.room-tile .rt-name b{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:19px}
+.board{columns:4 230px;column-gap:12px}
+.idea{break-inside:avoid;margin:0 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.idea .media{position:relative;display:block;background:var(--chip)}
+.idea .media img,.idea .media video{width:100%;display:block;height:auto}
+.idea .media .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.idea .media .play span{width:52px;height:52px;border-radius:50%;background:rgba(20,24,22,.6);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;padding-left:4px}
+.idea .more{position:absolute;right:8px;bottom:8px;background:rgba(20,24,22,.7);color:#fff;font-size:12px;padding:2px 8px;border-radius:10px;pointer-events:none}
+.idea .linkcard{display:flex;flex-direction:column;gap:4px;padding:22px 14px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 18%,var(--surface)),var(--surface))}
+.idea .body{padding:9px 11px 10px;font-size:14px}
+.idea .body .row{gap:6px}
+.idea .heart{background:none;border:0;cursor:pointer;font-size:19px;line-height:1;padding:2px 4px;color:var(--muted)}
+.idea .heart.on{color:#B5412F}
+/* Our house: the photo fills the full height of the details beside it */
+.hero-photo{display:flex;min-height:260px}
+.hero-photo > a,.hero-photo > .hero-ph{flex:1;display:flex;min-height:100%}
+.hero-photo img{width:100%;height:100%;min-height:260px;object-fit:cover;border-radius:3px;display:block;border:1px solid var(--line)}
+.hero-photo .hero-ph{align-items:center;justify-content:center;background:var(--chip);border-radius:3px;font-size:56px}
+@media (max-width:700px){.hero-photo,.hero-photo img{min-height:220px;max-height:320px}}
 /* Comparables table: fits the page width without sideways scrolling */
 .comptable{min-width:0;width:100%;table-layout:auto}
 .comptable th,.comptable td{padding:8px 7px;font-size:14px;line-height:1.35;vertical-align:top}
@@ -200,6 +231,8 @@ a.maplink{color:inherit;text-decoration:none;border-bottom:1px dotted color-mix(
 a.maplink:hover,a.maplink:focus-visible{color:var(--blue);border-bottom-color:var(--blue)}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(12,15,13,.92);display:flex;align-items:center;justify-content:center;padding:calc(56px + env(safe-area-inset-top,0px)) 64px calc(56px + env(safe-area-inset-bottom,0px));touch-action:pan-y}
 .lb[hidden]{display:none}
+.lb video{max-width:100%;max-height:100%;border-radius:3px;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb video[hidden],.lb img[hidden]{display:none}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#222;user-select:none;-webkit-user-drag:none}
 .lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:Georgia,serif}
 .lb button:hover,.lb button:focus-visible{background:rgba(255,255,255,.28)}
@@ -347,6 +380,75 @@ const matBase = m => num(m.qty) * num(m.unitCost);
 const matTotal = m => matBase(m) + hstOf(m, matBase(m));
 const selTotal = x => num(x.cost) + hstOf(x, x.cost);
 const RESEARCH_TOPICS = ["Home automation","Door hardware","Lighting","Heating & cooling","Windows & doors","Insulation & energy","Kitchen","Bathroom","Flooring","Tile","Appliances","Paint & finishes","Millwork & trim","Heritage & period details","Roofing","Exterior & landscaping","Structure & engineering","Permits & regulations","Costs & financing"];
+const IDEA_FLOORS = [
+  ["1st floor", ["Entrance", "Kitchen", "Powder Room", "Dining Room", "Living Room", "Family Room"]],
+  ["2nd floor", ["Library / Study", "Primary Bedroom", "Primary Walk-in Closet", "Primary Bathroom", "2nd Bathroom"]],
+  ["3rd floor", ["Bedroom 1", "Bedroom 2", "Bedroom 3", "3rd Floor Bathroom"]],
+  ["Basement", ["Sauna", "Mudroom / Laundry Room", "Rec Room", "Gym"]],
+  ["", ["General"]]
+];
+const IDEA_ROOMS = IDEA_FLOORS.flatMap(f => f[1]);
+const MATERIAL_ROOMS = [...IDEA_FLOORS.flatMap(f => f[1]).filter(r => r !== "General"), "Exterior", "Whole house"];
+// [type, category, matcher, room hint]
+const ITEM_TYPES = [
+  ["Faucet", "Plumbing fixtures", /faucet|\btap\b|mixer/i], ["Kitchen sink", "Plumbing fixtures", /kitchen\s+sink|undermount\s+sink|farmhouse\s+sink|apron\s+sink/i, "Kitchen"], ["Sink", "Plumbing fixtures", /\bsink\b|basin|lavatory/i],
+  ["Toilet", "Plumbing fixtures", /toilet|\bwc\b/i], ["Vanity", "Cabinetry", /vanity/i], ["Bathtub", "Plumbing fixtures", /bath\s?tub|soaker|freestanding\s+tub|\btub\b/i],
+  ["Shower fixtures", "Plumbing fixtures", /shower|rain\s?head|thermostatic|pressure\s+balanc|valve\s+trim/i], ["Toilet accessories", "Hardware", /towel\s+(bar|ring|warmer)|toilet\s+paper|robe\s+hook/i],
+  ["Pendant light", "Lighting & electrical", /pendant/i], ["Chandelier", "Lighting & electrical", /chandelier/i], ["Wall sconce", "Lighting & electrical", /sconce/i], ["Pot lights", "Lighting & electrical", /pot\s?light|recessed|downlight|wafer\s+light/i],
+  ["Light fixture", "Lighting & electrical", /light|lamp|flush\s?mount|ceiling\s+fixture|led\b/i], ["Ceiling fan", "Lighting & electrical", /ceiling\s+fan/i], ["Exhaust fan", "Lighting & electrical", /exhaust\s+fan|bath\s+fan/i],
+  ["Refrigerator", "Appliances", /fridge|refrigerator/i, "Kitchen"], ["Range", "Appliances", /\brange\b(?!\s+hood)|cooktop|stove|induction/i, "Kitchen"], ["Wall oven", "Appliances", /wall\s+oven|\boven\b/i, "Kitchen"],
+  ["Range hood", "Appliances", /range\s?hood|\bhood\s+insert|vent\s+hood/i, "Kitchen"], ["Dishwasher", "Appliances", /dish\s?washer/i, "Kitchen"], ["Microwave", "Appliances", /microwave/i, "Kitchen"],
+  ["Washer", "Appliances", /\bwasher\b(?!\s*dryer)|washing\s+machine/i, "Mudroom / Laundry Room"], ["Dryer", "Appliances", /dryer/i, "Mudroom / Laundry Room"], ["Sauna heater", "Appliances", /sauna/i, "Sauna"],
+  ["Tile", "Tile", /tile|mosaic|zellige|porcelain|ceramic/i], ["Flooring", "Flooring", /hardwood|engineered|flooring|laminate|vinyl\s+plank|\blvp\b|oak\s+plank/i], ["Countertop", "Countertops", /counter\s?top|quartz|granite|marble\s+slab|\bslab\b/i],
+  ["Cabinets", "Cabinetry", /cabinet|millwork/i], ["Cabinet hardware", "Hardware", /\bpull|\bknob|handle(?!\s+faucet)|hinge/i], ["Door hardware", "Hardware", /lever|deadbolt|smart\s+lock|lockset|door\s+knob/i], ["Mirror", "Hardware", /mirror/i],
+  ["Interior door", "Windows & doors", /\bdoor\b/i], ["Window", "Windows & doors", /window|skylight/i], ["Paint", "Paint", /paint|primer|stain\b/i], ["Lumber", "Lumber & framing", /lumber|2\s?x\s?\d|plywood|\bosb\b|\bstud|joist|beam|lvl\b/i],
+  ["Insulation", "Insulation", /insulation|batt|spray\s?foam|rockwool|mineral\s+wool/i], ["Drywall", "Drywall", /drywall|gypsum|sheetrock/i], ["Roofing", "Roofing", /shingle|roofing|underlayment|flashing/i]
+];
+function itemTypeOf(text){ const t = String(text || ""); for(const [type, cat, re, room] of ITEM_TYPES){ if(re.test(t)) return {type, category: cat, roomHint: room || ""}; } return {type: "", category: "", roomHint: ""}; }
+function guessRoom(text, typeInfo){
+  const t = lc(text);
+  const r = /powder/.test(t) ? "Powder Room" : /(primary|master)\s+(bath|ensuite|en-suite)|ensuite|en-suite/.test(t) ? "Primary Bathroom" : /(primary|master)\s+(closet|walk-?in)|walk-?in\s+closet/.test(t) ? "Primary Walk-in Closet" : /(primary|master)\s+bed/.test(t) ? "Primary Bedroom"
+    : /kitchen|pantry|island/.test(t) ? "Kitchen" : /laundry|mud\s?room/.test(t) ? "Mudroom / Laundry Room" : /sauna/.test(t) ? "Sauna" : /\bgym\b/.test(t) ? "Gym" : /rec\s?room|basement/.test(t) ? "Rec Room"
+    : /(2nd|second|main|kids'?|hall)\s+bath/.test(t) ? "2nd Bathroom" : /3rd\s+floor\s+bath|third\s+floor\s+bath/.test(t) ? "3rd Floor Bathroom" : /entrance|foyer|vestibule|front\s+hall/.test(t) ? "Entrance"
+    : /dining/.test(t) ? "Dining Room" : /living\s+room/.test(t) ? "Living Room" : /family\s+room/.test(t) ? "Family Room" : /library|study|office/.test(t) ? "Library / Study"
+    : /bedroom\s*1\b/.test(t) ? "Bedroom 1" : /bedroom\s*2\b/.test(t) ? "Bedroom 2" : /bedroom\s*3\b/.test(t) ? "Bedroom 3" : /exterior|outdoor|deck|siding|eaves|soffit|landscap|porch/.test(t) ? "Exterior" : "";
+  if(r) return r;
+  if(typeInfo && typeInfo.roomHint) return typeInfo.roomHint;
+  if(typeInfo && ["Lumber", "Insulation", "Drywall"].includes(typeInfo.type)) return "Whole house";
+  if(typeInfo && typeInfo.type === "Roofing") return "Exterior";
+  return "";
+}
+// Read the product lines from a supplier invoice: description, model, quantity, unit price
+function parseInvoiceItems(lines, inv){
+  const SKIP = /\b(sub[\s-]?total|total|h\.?s\.?t|g\.?s\.?t|p\.?s\.?t|tax|balance|amount\s+due|deposit|payment|paid|change\s+due|visa|mastercard|amex|debit|cash|invoice|bill\s+to|ship\s+to|sold\s+to|customer|phone|fax|e-?mail|www\.|page\s+\d|thank|terms|due\s+date|account|order\s+(no|#|number)|po\s*#|reference|discount|delivery\s+fee|shipping|freight|environmental|eco\s+fee|description\s+qty|qty\s+description|item\s+description)\b/i;
+  const MONEY = /^\$?\s?-?\d{1,3}(?:,\d{3})*\.\d{2}$|^\$\s?-?\d[\d,]*(?:\.\d{2})?$/;
+  const items = [];
+  for(const raw of lines){
+    const l = String(raw).trim();
+    if(!l || SKIP.test(l)) continue;
+    const cols = l.split(/\s{2,}/).map(c => c.trim()).filter(Boolean);
+    const money = cols.filter(c => MONEY.test(c)).map(c => parseFloat(c.replace(/[$,\s]/g, "")));
+    if(!money.length) continue;
+    const textCols = cols.filter(c => !MONEY.test(c) && /[a-z]{3,}/i.test(c));
+    if(!textCols.length) continue;
+    let desc = textCols.sort((a, b) => b.length - a.length)[0];
+    const skuCol = cols.find(c => c !== desc && !MONEY.test(c) && /^[A-Z0-9][A-Z0-9\-\/.]{3,}$/i.test(c) && /\d/.test(c) && /[a-z]/i.test(c));
+    const qtyCol = cols.find(c => /^\d{1,4}(?:\.\d+)?$/.test(c) && !MONEY.test(c));
+    let qty = qtyCol ? parseFloat(qtyCol) : 1;
+    const qm = desc.match(/^(\d{1,3})\s*[x×@]\s+/i); if(qm){ qty = +qm[1]; desc = desc.slice(qm[0].length); }
+    const total = money[money.length - 1];
+    let unit = money.length > 1 ? money[0] : r2(total / (qty || 1));
+    if(money.length > 1 && qty && Math.abs(unit * qty - total) > 0.05 && Math.abs(total / qty - unit) > 0.05) qty = Math.max(1, Math.round(total / unit));
+    if(total <= 0 || desc.length < 3) continue;
+    const skuInDesc = !skuCol && desc.match(/\b([A-Z]{0,4}\d{3,}[A-Z0-9\-]*|[A-Z]+-\d+[A-Z0-9\-]*)\b/);
+    const ti = itemTypeOf(desc);
+    items.push({item: desc.replace(/\s{2,}/g, " "), itemType: ti.type, category: ti.category || (inv && inv.category === "Materials & supplies" ? "Other" : "Other"), room: guessRoom(desc + " " + (inv && inv.notes || ""), ti), sku: skuCol || (skuInDesc ? skuInDesc[1] : ""), qty, unitCost: r2(unit), known: !!ti.type});
+  }
+  // Ignore invoices that are really one service charge (e.g. "Progress draw 2")
+  const realItems = items.filter(x => x.known || items.length > 1);
+  return realItems.slice(0, 40);
+}
+const IDEA_SOURCES = ["Instagram", "Pinterest", "Houzz", "TikTok", "YouTube", "Website", "Magazine or book", "Showroom", "Our own photo", "Other"];
 const LABELS = ["General contractor","Designer","Architect","Engineer","Surveyor","Subcontractor","Supplier","Inspector","Lender","Realtor","Other"];
 const PAY_METHODS = ["Credit card","Debit card","E-transfer","Cheque","Cash","Bank transfer / wire","Line of credit / financing","Other"];
 const S = {
@@ -356,6 +458,8 @@ const S = {
     {k:"subtotal",l:"Price before HST",t:"money",half:1},
     {k:"hst",l:"HST",t:"hst",base:["subtotal"],total:"amount",half:1},
     {k:"amount",l:"Total price with HST",t:"money",half:1},
+    {k:"rangeLow",l:"If a range was quoted: low end (before HST)",t:"money",half:1},
+    {k:"rangeHigh",l:"If a range was quoted: high end (before HST)",t:"money",half:1},
     {k:"deposit",l:"Deposit required",t:"money",half:1},
     {k:"date",l:"Date received",t:"date",half:1},
     {k:"validUntil",l:"Valid until",t:"date",half:1},
@@ -470,6 +574,15 @@ const S = {
     {k:"registered",l:"Registered with manufacturer?",t:"select",o:["Yes","No"],half:1},
     {k:"notes",l:"Notes (paint codes, filter sizes, care instructions)",t:"textarea"},
     {k:"files",l:"Manual, receipt, warranty card",t:"files"}]},
+  ideas:{title:"Ideas", one:"idea", blurb:"Photos, videos and links of what you want in the house, organized room by room.", fields:[
+    {k:"room",l:"Room",t:"select",o:IDEA_ROOMS,half:1,req:1},
+    {k:"source",l:"Where it's from",t:"select",o:IDEA_SOURCES,half:1},
+    {k:"title",l:"Title (optional)",t:"text",ph:"e.g. Fluted oak island, brass hardware"},
+    {k:"link",l:"Link (Instagram post, Pinterest pin, website)",t:"url",ph:"https://www.instagram.com/p/…"},
+    {k:"tags",l:"Tags (separate with commas)",t:"text",ph:"e.g. tile, lighting, millwork"},
+    {k:"note",l:"What we like about it",t:"textarea"},
+    {k:"loved",l:"Favourite?",t:"select",o:["Yes","No"],half:1},
+    {k:"files",l:"Photos and videos",t:"files"}]},
   research:{title:"Research", one:"research note", blurb:"Everything you've looked into, sorted by category: product comparisons, showroom visits, articles and conversations with Claude.", fields:[
     {k:"title",l:"Title",t:"text",req:1,ph:"e.g. Smart lock options for the front door"},
     {k:"topic",l:"Category (pick one or type a new one)",t:"text",list:"researchTopics",half:1,ph:"e.g. Door hardware"},
@@ -565,19 +678,21 @@ const S = {
     {k:"website",l:"Website",t:"text",half:1},
     {k:"address",l:"Address",t:"text"},
     {k:"notes",l:"Notes",t:"textarea"}]},
-  plans:{title:"Plans", one:"plan revision", blurb:"Drawings grouped by sheet, newest revision on top and the full history underneath.", fields:[
+  plans:{title:"Plans", one:"drawing", blurb:"Drawings from your designer and architect, grouped by the date you received them, newest first.", fields:[
+    {k:"received",l:"Date received",t:"date",half:1,req:1},
+    {k:"author",l:"From (designer, architect, engineer)",t:"text",half:1,list:"planAuthors"},
     {k:"sheet",l:"Drawing or sheet",t:"text",req:1,list:"sheets",ph:"e.g. A-101 Main floor plan"},
     {k:"revision",l:"Revision",t:"text",half:1,ph:"e.g. Rev B"},
-    {k:"date",l:"Revision date",t:"date",half:1},
+    {k:"date",l:"Date on the drawing (if different)",t:"date",half:1},
     {k:"discipline",l:"Discipline",t:"select",o:["Architectural","Structural","Mechanical","Electrical","Plumbing","Site & survey","Interior design"],half:1},
     {k:"status",l:"Status",t:"select",o:["Draft","For review","Submitted for permit","Approved","Issued for construction","Superseded"],half:1},
-    {k:"author",l:"Prepared by",t:"text"},
     {k:"notes",l:"What changed in this revision",t:"textarea"},
     {k:"files",l:"Drawing files",t:"files"}]},
   materials:{title:"Materials", one:"material", blurb:"Selections and orders with quantities, costs, lead times and where they go.", fields:[
     {k:"item",l:"Item",t:"text",req:1},
+    {k:"itemType",l:"What it is",t:"text",half:1,list:"itemTypes",ph:"e.g. Faucet, Pendant light, Tile"},
     {k:"category",l:"Category",t:"select",o:["Lumber & framing","Roofing","Windows & doors","Insulation","Drywall","Flooring","Tile","Cabinetry","Countertops","Plumbing fixtures","Lighting & electrical","Appliances","Paint","Hardware","Exterior","Other"],half:1},
-    {k:"room",l:"Room or area",t:"text",half:1,list:"rooms"},
+    {k:"room",l:"Room",t:"text",half:1,list:"materialRooms"},
     {k:"supplier",l:"Supplier",t:"text",half:1},
     {k:"sku",l:"Model or SKU",t:"text",half:1},
     {k:"qty",l:"Quantity",t:"number",half:1},
@@ -622,7 +737,7 @@ const PROJECT = {title:"Project", one:"project details", fields:[
   {k:"notes",l:"Scope summary",t:"textarea"}]};
 const COLS = Object.keys(S);
 const NAV_NAMES = ["", "Planning", "Money", "The build", "People", "Reference", "Selling"];
-const NAV = [["overview"],["tasks","permits","selections","plans"],["budget","invoices","quotes","changeOrders"],["photos","punch","materials"],["inbox","contacts","conversations","documents"],["research","warranties"],["comps"]];
+const NAV = [["overview"],["tasks","permits","selections","plans"],["budget","invoices","quotes","changeOrders"],["photos","punch","materials"],["inbox","contacts","conversations","documents"],["ideas","warranties"],["comps"]];
 const VIEWS = NAV.flat();
 
 // ---------- Supabase settings: paste your project's values here ----------
@@ -642,6 +757,8 @@ let sb = null, session = null, live = false, member = null, canWrite = true, con
 let compareTrade = null;
 let compDetail = null, compLayout = "rows", compSort = "date";
 let photoSelect = false; const photoPicked = new Set();
+let ideaRoom = null, ideaFilter = "All";
+let plansView = "date";
 const filters = {comps:"Sold", inbox:"New", photos:"All", punch:"Open", research:"All", invoices:"All", invoiceStatus:"All", plans:"All", conversations:"All", materials:"All", contacts:"All"};
 const configured = !SUPABASE_URL.includes("YOUR-PROJECT") && !SUPABASE_KEY.includes("YOUR-");
 
@@ -774,7 +891,7 @@ function render(){
   $("#tabs").hidden = !!gate; $("#navSelect").hidden = !!gate;
   if(gate){ m.innerHTML = gate; return; }
   let banner = "";
-  const fn = {overview:vOverview, tasks:vTimeline, quotes:vQuotes, budget:vBudget, invoices:vInvoices, changeOrders:vChangeOrders, materials:vMaterials, plans:vPlans, inbox:vInbox, permits:vPermits, photos:vPhotos, selections:vSelections, punch:vPunch, documents:vDocuments, warranties:vWarranties, research:vResearch, comps:vComps, contacts:vContacts, conversations:vConversations}[view];
+  const fn = {overview:vOverview, tasks:vTimeline, quotes:vQuotes, budget:vBudget, invoices:vInvoices, changeOrders:vChangeOrders, materials:vMaterials, plans:vPlans, inbox:vInbox, permits:vPermits, photos:vPhotos, selections:vSelections, punch:vPunch, documents:vDocuments, warranties:vWarranties, research:vResearch, ideas:vIdeas, comps:vComps, contacts:vContacts, conversations:vConversations}[view];
   m.innerHTML = banner + fn();
 }
 
@@ -910,7 +1027,7 @@ function vTimeline(){
 }
 
 // ---- Quotes ----
-function quoteUploadBtn(){ return canWrite ? `<label class="btn" style="cursor:pointer">Upload a quote<input type="file" id="quoteUpload" accept=".pdf,application/pdf,image/*" multiple hidden></label>` : ""; }
+function quoteUploadBtn(){ return canWrite ? `<label class="btn" style="cursor:pointer">Upload a quote<input type="file" id="quoteUpload" accept=".pdf,application/pdf,.docx,image/*" multiple hidden></label>` : ""; }
 function vQuotes(){
   if(compareTrade && data.quotes.some(q => (q.trade || "Other") === compareTrade)) return vCompare(compareTrade);
   if(!data.quotes.length) return head("quotes", quoteUploadBtn()) + empty("quotes", "No quotes yet", "Upload each quote as it comes in. For PDF quotes, the final price, deposit and valid-until date are read for you to check.", quoteUploadBtn());
@@ -925,7 +1042,7 @@ function vQuotes(){
       return `<div class="group"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">${esc(g)} <span class="meta" style="font-family:'Libre Caslon Text',Georgia,serif;font-size:15px">${qs.length} quote${qs.length > 1 ? "s" : ""}${priced.length > 1 ? ` · spread ${money(num(high.amount) - num(low.amount))}` : ""}</span></h3>${qs.length > 1 ? `<button class="btn primary" data-compare="${esc(g)}">Compare ${qs.length} quotes</button>` : ""}</div><div class="grid">${qs.map(q => `
         <div class="card" data-edit="quotes" data-id="${esc(q.id)}" tabindex="0" role="button">
           <div class="row" style="justify-content:space-between"><h3>${esc(q.vendor)}</h3>${badge(q.status || "Received", statusKind(q.status))}</div>
-          <div class="amount">${money(q.amount)}</div>${num(q.subtotal) ? `<div class="meta">${money(q.subtotal)} + ${money(q.hst)} HST</div>` : ""}
+          <div class="amount">${num(q.rangeLow) && num(q.rangeHigh) ? `${money(q.rangeLow * (1 + HST_RATE))}–${money(q.rangeHigh * (1 + HST_RATE))}` : money(q.amount)}</div>${num(q.rangeLow) && num(q.rangeHigh) ? `<div class="meta">range: ${money(q.rangeLow)}–${money(q.rangeHigh)} before HST</div>` : num(q.subtotal) ? `<div class="meta">${money(q.subtotal)} + ${money(q.hst)} HST</div>` : ""}
           <div class="meta">${q.date ? "Received " + fmtDate(q.date) : ""}${q.validUntil ? ` · valid until ${fmtDate(q.validUntil)}` : ""}${priced.length > 1 && q === low ? ` · <b class="pos">lowest</b>` : ""}</div>
           ${q.startDate || q.duration ? `<div class="meta">${esc([q.startDate && "Can start " + fmtDate(q.startDate), q.duration].filter(Boolean).join(" · "))}</div>` : ""}
           ${q.rating ? `<div class="meta">Your rating: ${esc(q.rating)}</div>` : ""}
@@ -954,7 +1071,7 @@ function vCompare(trade){
   const txt = v => v ? `<div style="white-space:pre-wrap">${esc(v)}</div>` : ns;
   const isLow = q => live.length > 1 && q.status !== "Declined" && num(q.amount) === low;
   const rows = [
-    ["Price with HST", q => num(q.amount) ? `<span class="amount" style="font-size:24px">${money(q.amount)}</span>${num(q.subtotal) ? `<div class="meta">${money(q.subtotal)} before HST + ${money(q.hst)} HST</div>` : ""}${isLow(q) ? `<div class="pos">Lowest</div>` : (low && q.status !== "Declined" && num(q.amount) > low ? `<div class="meta">${money(num(q.amount) - low)} more (${Math.round((num(q.amount) - low) / low * 100)}%)</div>` : "")}` : ns, isLow],
+    ["Price with HST", q => num(q.amount) ? `<span class="amount" style="font-size:24px">${money(q.amount)}</span>${num(q.rangeLow) && num(q.rangeHigh) ? `<div class="meta"><b>Range:</b> ${money(q.rangeLow * (1 + HST_RATE))}–${money(q.rangeHigh * (1 + HST_RATE))} with HST (midpoint shown)</div>` : ""}${num(q.subtotal) ? `<div class="meta">${money(q.subtotal)} before HST + ${money(q.hst)} HST</div>` : ""}${isLow(q) ? `<div class="pos">Lowest</div>` : (low && q.status !== "Declined" && num(q.amount) > low ? `<div class="meta">${money(num(q.amount) - low)} more (${Math.round((num(q.amount) - low) / low * 100)}%)</div>` : "")}` : ns, isLow],
     ["Status", q => badge(q.status || "Received", statusKind(q.status))],
     ["Deposit", q => (q.deposit !== "" && q.deposit != null) ? money(q.deposit) + (num(q.amount) ? ` <span class="meta">(${Math.round(num(q.deposit) / num(q.amount) * 100)}% of price)</span>` : "") : ns],
     ["Valid until", q => q.validUntil ? (q.validUntil < t ? `<span class="neg">Expired ${fmtDate(q.validUntil)}</span>` : fmtDate(q.validUntil)) : ns],
@@ -1046,46 +1163,201 @@ function vChangeOrders(){
 function chips(key, options){
   return `<div class="chips">${["All", ...options].map(o => `<button data-filter="${key}" data-val="${esc(o)}" aria-pressed="${filters[key] === o}">${esc(o)}</button>`).join("")}</div>`;
 }
+let materialsView = "room";
+function materialCard(m){
+  const inv = m.invoiceId && data.invoices.find(x => x.id === m.invoiceId);
+  return `<div class="card" data-edit="materials" data-id="${esc(m.id)}" tabindex="0" role="button">
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;gap:6px"><span class="meta">${esc([m.itemType, materialsView === "room" ? m.category : m.room].filter(Boolean).join(" · "))}</span>${badge(m.status || "Specified", statusKind(m.status))}</div>
+    <h3 style="font-size:19px">${esc(m.item)}</h3>
+    <div class="meta">${esc([m.supplier, m.sku && "Model " + m.sku].filter(Boolean).join(" · "))}</div>
+    <div class="row" style="justify-content:space-between;margin-top:4px"><span>${m.qty ? esc(m.qty + " " + (m.unit || "")) + (m.unitCost ? " × " + money(m.unitCost) : "") : ""}</span><span class="amount">${num(m.qty) && num(m.unitCost) ? money(matTotal(m)) : ""}</span></div>
+    ${m.leadTime || m.needBy ? `<div class="meta">${m.leadTime ? "Lead time " + esc(m.leadTime) : ""}${m.leadTime && m.needBy ? " · " : ""}${m.needBy ? "need by " + fmtDate(m.needBy) : ""}</div>` : ""}
+    ${inv ? `<div class="meta" style="font-size:13px">From an invoice: <button class="btn ghost" style="padding:0;font-size:13px" data-edit="invoices" data-id="${esc(inv.id)}">${esc(inv.vendor || "invoice")}${inv.invoiceNumber ? " #" + esc(inv.invoiceNumber) : ""}</button></div>` : ""}
+    ${firstImage(m.files)}${m.link ? `<div class="files"><a class="file" href="${esc(m.link)}" target="_blank" rel="noopener" data-stop>🔗<span>Product page</span></a></div>` : ""}${filesHTML((m.files || []).filter(f => !(f.type || "").startsWith("image/")))}
+  </div>`;
+}
 function vMaterials(){
-  if(!data.materials.length) return head("materials") + empty("materials", "No materials yet", "Track every selection, from lumber to light fixtures, with costs and lead times.");
-  const cats = [...new Set(data.materials.map(m => m.category || "Other"))].sort();
-  const list = data.materials.filter(m => filters.materials === "All" || (m.category || "Other") === filters.materials)
-    .sort((a, b) => (a.category || "").localeCompare(b.category || "") || (a.item || "").localeCompare(b.item || ""));
-  const total = sum(list, matTotal);
-  return head("materials") + chips("materials", cats) + `<p class="meta" style="margin-top:-4px">${list.length} items, ${money(total)} total with HST.</p>
-    <div class="grid">${list.map(m => `<div class="card" data-edit="materials" data-id="${esc(m.id)}" tabindex="0" role="button">
-      <div class="row" style="justify-content:space-between"><span class="meta">${esc(m.category || "")}${m.room ? " · " + esc(m.room) : ""}</span>${badge(m.status || "Specified", statusKind(m.status))}</div>
-      <h3>${esc(m.item)}</h3>
-      <div class="meta">${esc([m.supplier, m.sku].filter(Boolean).join(" · "))}</div>
-      <div class="row" style="justify-content:space-between;margin-top:4px"><span>${m.qty ? esc(m.qty + " " + (m.unit || "")) + (m.unitCost ? " × " + money(m.unitCost) : "") : ""}</span><span class="amount">${num(m.qty) && num(m.unitCost) ? money(matTotal(m)) : ""}</span></div>
-      ${m.leadTime || m.needBy ? `<div class="meta">${m.leadTime ? "Lead time " + esc(m.leadTime) : ""}${m.leadTime && m.needBy ? " · " : ""}${m.needBy ? "need by " + fmtDate(m.needBy) : ""}</div>` : ""}
-      ${firstImage(m.files)}${m.link ? `<div class="files"><a class="file" href="${esc(m.link)}" target="_blank" rel="noopener" data-stop>🔗<span>Product page</span></a></div>` : ""}${filesHTML((m.files || []).filter(f => !(f.type || "").startsWith("image/")))}</div>`).join("")}</div>`;
+  const pending = data.invoices.filter(x => (x.pendingItems || []).length);
+  const pendingBox = pending.length ? `<div class="banner" style="margin-bottom:14px"><b>Products from ${pending.length} invoice${pending.length > 1 ? "s" : ""} haven't been added yet.</b>${pending.map(x => `<div class="row" style="justify-content:space-between;margin-top:6px"><span>${esc(x.vendor || "Invoice")}${x.invoiceNumber ? " #" + esc(x.invoiceNumber) : ""} <span class="meta">${x.pendingItems.length} item${x.pendingItems.length > 1 ? "s" : ""}${x.date ? " · " + fmtDate(x.date) : ""}</span></span><button class="btn" style="padding:4px 12px" data-matreview="${esc(x.id)}">Review</button></div>`).join("")}</div>` : "";
+  if(!data.materials.length) return head("materials") + pendingBox + empty("materials", "No materials yet", "Add materials by hand, or upload supplier invoices in Expenses: the products on them (a faucet, tile, light fixtures) are read and offered here with their room, price and model number.");
+  const toggle = `<div class="chips" style="margin:0"><button data-matview="room" aria-pressed="${materialsView === "room"}">By room</button><button data-matview="category" aria-pressed="${materialsView === "category"}">By category</button></div>`;
+  const all = data.materials;
+  const total = sum(all, matTotal);
+  const noRoom = all.filter(m => !m.room).length;
+  let groupsHTML;
+  if(materialsView === "room"){
+    const order = [...MATERIAL_ROOMS, ...uniqSorted(all.map(m => m.room).filter(r => r && !MATERIAL_ROOMS.includes(r))), ""];
+    const floorOf = r => { const f = IDEA_FLOORS.find(x => x[1].includes(r)); return f ? f[0] : r === "Exterior" || r === "Whole house" ? "Whole house and exterior" : r ? "Other rooms" : ""; };
+    let lastFloor = null;
+    groupsHTML = order.map(r => {
+      const items = all.filter(m => (m.room || "") === r).sort((a, b) => (a.category || "").localeCompare(b.category || "") || (a.item || "").localeCompare(b.item || ""));
+      if(!items.length) return "";
+      const fl = floorOf(r); const flHead = fl !== lastFloor && fl ? `<div class="meta" style="font-variant:small-caps;letter-spacing:.06em;margin:22px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px">${esc(fl)}</div>` : ""; lastFloor = fl;
+      return `${flHead}<div class="group"><h3>${r ? esc(r) : `No room yet <span class="meta" style="font-family:'Libre Caslon Text',Georgia,serif;font-size:15px">open each to choose a room</span>`} <span class="meta" style="font-family:'Libre Caslon Text',Georgia,serif;font-size:15px">${items.length} item${items.length > 1 ? "s" : ""} · ${money(sum(items, matTotal))}</span></h3><div class="grid">${items.map(materialCard).join("")}</div></div>`;
+    }).join("");
+  } else {
+    const cats = [...new Set(all.map(m => m.category || "Other"))].sort();
+    groupsHTML = cats.map(c => { const items = all.filter(m => (m.category || "Other") === c).sort((a, b) => (a.room || "zz").localeCompare(b.room || "zz") || (a.item || "").localeCompare(b.item || "")); return `<div class="group"><h3>${esc(c)} <span class="meta" style="font-family:'Libre Caslon Text',Georgia,serif;font-size:15px">${items.length} item${items.length > 1 ? "s" : ""} · ${money(sum(items, matTotal))}</span></h3><div class="grid">${items.map(materialCard).join("")}</div></div>`; }).join("");
+  }
+  return head("materials") + pendingBox + `<div class="row" style="justify-content:space-between;margin:-4px 0 6px"><p class="meta" style="margin:0">${all.length} items, ${money(total)} total with HST${noRoom ? ` · ${noRoom} without a room` : ""}.</p>${toggle}</div>` + groupsHTML;
+}
+const uniqSorted = a => [...new Set(a)].sort();
+
+// Review the products read from an invoice and add them to Materials
+function openMaterialReview(inv, after){
+  const items = inv.pendingItems || []; if(!items.length){ if(after) after(); return; }
+  const dlg = $("#dlg"); if(dlg.open){ dlg.onclose = null; dlg.close(); }
+  const cats = S.materials.fields.find(f => f.k === "category").o;
+  const roomOpts = sel => `<option value="">Choose a room…</option>${IDEA_FLOORS.map(([fl, rooms]) => rooms.filter(r => r !== "General")).flat().concat(["Exterior", "Whole house"]).map(r => `<option ${r === sel ? "selected" : ""}>${esc(r)}</option>`).join("")}`;
+  const inp = "border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:6px 8px;width:100%";
+  dlg.style.width = "min(860px,100%)";
+  dlg.innerHTML = `<form id="mrForm" method="dialog">
+    <div class="m-head"><div><span class="meta">${esc(inv.vendor || "Invoice")}${inv.invoiceNumber ? " · #" + esc(inv.invoiceNumber) : ""}</span><h2>Add to Materials?</h2></div><button type="button" class="btn ghost" id="mrClose">Close</button></div>
+    <div style="padding:14px 18px">
+      <p class="meta" style="margin:0 0 10px">The invoice is saved in Expenses. These products were read from it. Check the room for each, untick anything that isn't a material, then add them.</p>
+      ${items.map((x, i) => `<div style="border:1px solid var(--line);border-radius:3px;padding:10px;margin-bottom:8px;background:var(--surface)">
+        <label class="row" style="gap:8px;align-items:flex-start;font-variant:normal;letter-spacing:0"><input type="checkbox" data-mr="${i}" ${x.known ? "checked" : ""} style="margin-top:6px"><input data-mri="${i}" value="${esc(x.item)}" style="${inp};font-weight:600" aria-label="Item"></label>
+        <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:8px">
+          <div><div class="meta" style="font-size:12px">What it is</div><input data-mrt="${i}" list="dl-itemTypes" value="${esc(x.itemType)}" style="${inp}"></div>
+          <div><div class="meta" style="font-size:12px">Room${x.room ? "" : " <b style='color:var(--bad)'>needed</b>"}</div><select data-mrr="${i}" style="${inp}">${roomOpts(x.room)}</select></div>
+          <div><div class="meta" style="font-size:12px">Category</div><select data-mrc="${i}" style="${inp}">${cats.map(c => `<option ${c === x.category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+          <div><div class="meta" style="font-size:12px">Qty × price before HST</div><div class="row" style="gap:4px;flex-wrap:nowrap"><input data-mrq="${i}" type="number" step="any" value="${esc(x.qty)}" style="${inp};width:64px"><input data-mru="${i}" type="number" step="0.01" value="${esc(x.unitCost)}" style="${inp}"></div></div>
+        </div>${x.sku ? `<div class="meta" style="font-size:12px;margin-top:4px">Model: ${esc(x.sku)}</div>` : ""}</div>`).join("")}
+      <div class="row" style="gap:8px;margin-top:6px"><label class="meta" for="mrStatus">Status for these items</label><select id="mrStatus" style="${inp};width:auto">${["Ordered", "Delivered", "Installed"].map(x => `<option>${x}</option>`).join("")}</select></div>
+      <p class="err" id="mrErr" hidden></p>
+    </div>
+    <div class="m-foot"><button type="button" class="btn" id="mrSkip">Not now</button><button type="submit" class="btn primary" id="mrSave">Add to Materials</button></div></form>${datalists()}`;
+  let done = false;
+  const finish = () => { if(done) return; done = true; dlg.style.width = ""; dlg.close(); if(after) setTimeout(after, 50); };
+  $("#mrClose").onclick = finish; $("#mrSkip").onclick = finish;
+  $("#mrForm").onsubmit = async e => {
+    e.preventDefault();
+    const chosen = items.map((x, i) => ({x, i})).filter(({i}) => dlg.querySelector(`[data-mr="${i}"]`).checked);
+    if(!chosen.length){ finish(); return; }
+    const btn = $("#mrSave"); btn.disabled = true; btn.textContent = "Adding…";
+    const status = $("#mrStatus").value, fileRecs = (inv.files || []).map(f => ({...f, kind: "receipt"}));
+    const bodies = chosen.map(({x, i}) => ({item: dlg.querySelector(`[data-mri="${i}"]`).value.trim() || x.item, itemType: dlg.querySelector(`[data-mrt="${i}"]`).value.trim(), category: dlg.querySelector(`[data-mrc="${i}"]`).value, room: dlg.querySelector(`[data-mrr="${i}"]`).value, supplier: inv.vendor || "", sku: x.sku || "", qty: num(dlg.querySelector(`[data-mrq="${i}"]`).value) || 1, unit: "", unitCost: num(dlg.querySelector(`[data-mru="${i}"]`).value), status, leadTime: "", needBy: "", link: "", notes: `From invoice${inv.invoiceNumber ? " #" + inv.invoiceNumber : ""}${inv.date ? ", " + fmtDate(inv.date) : ""}`, files: fileRecs, invoiceId: inv.id, created: Date.now() + i, updated: Date.now()}));
+    try {
+      await insertMany("materials", bodies);
+      const cur = data.invoices.find(x => x.id === inv.id) || inv;
+      if(cur.id && !String(cur.id).startsWith("tmp")) await updRec(cur, {pendingItems: [], materialsAdded: num(cur.materialsAdded) + bodies.length});
+      await loadAll();
+      toast(`${bodies.length} item${bodies.length > 1 ? "s" : ""} added to Materials${bodies.some(b => !b.room) ? ". Some still need a room" : ""}.`);
+      finish();
+    } catch(err){ btn.disabled = false; btn.textContent = "Add to Materials"; const er = $("#mrErr"); er.hidden = false; er.textContent = "Couldn't save. Try again."; }
+  };
+  dlg.showModal();
 }
 
 // ---- Plans ----
+const planRecv = p => p.received || p.date || (p.created ? iso(new Date(num(p.created))) : "");
+const revKey = r => String(r || "").toUpperCase().replace(/^REV(ISION)?\.?\s*/, "");
+const planSort = (a, b) => (planRecv(b) || "").localeCompare(planRecv(a) || "") || revKey(b.revision).localeCompare(revKey(a.revision), undefined, {numeric: true}) || num(b.created) - num(a.created);
+function latestBySheet(){ const m = {}; data.plans.forEach(p => { const k = lc(p.sheet); if(!m[k] || planSort(p, m[k]) < 0) m[k] = p; }); return m; }
+// Sheet name and revision from a file name like "A-101 Main Floor Plan Rev B.pdf"
+function sheetFromFile(name){
+  let base = String(name || "").replace(/\.[^.]+$/, "").replace(/[_]+/g, " ").replace(/\s{2,}/g, " ").trim();
+  const rv = base.match(/[\s\-(]*\b(rev(?:ision)?\.?\s*[A-Z0-9]{1,3}|R\d{1,2})\b\)?\s*$/i) || base.match(/\b(rev(?:ision)?\.?\s*[A-Z0-9]{1,3})\b/i);
+  let revision = "";
+  if(rv){ revision = rv[1].replace(/^rev(?:ision)?\.?\s*/i, "Rev ").replace(/^R(\d)/, "Rev $1"); base = base.replace(rv[0], "").replace(/[\s\-–(]+$/, "").trim(); }
+  return {sheet: base || name, revision};
+}
+// Standard drawing numbers: A = architectural, S = structural, M = mechanical, E = electrical, P = plumbing, C/L/V = site, ID/I = interior design
+function disciplineFromSheet(sheet){
+  const m = String(sheet || "").trim().match(/^(ID|[ASMEPCLVI])[\s\-.]?\d/i);
+  if(!m) return /interior|millwork|kitchen|bath|finish/i.test(sheet) ? "Interior design" : /survey|site/i.test(sheet) ? "Site & survey" : /struct|foundation|framing|beam/i.test(sheet) ? "Structural" : "Architectural";
+  return ({A: "Architectural", S: "Structural", M: "Mechanical", E: "Electrical", P: "Plumbing", C: "Site & survey", L: "Site & survey", V: "Site & survey", I: "Interior design", ID: "Interior design"})[m[1].toUpperCase()] || "Architectural";
+}
+function planCard(p, latest){
+  const isLatest = latest[lc(p.sheet)] === p;
+  const newer = isLatest ? null : latest[lc(p.sheet)];
+  return `<div class="card" data-edit="plans" data-id="${esc(p.id)}" tabindex="0" role="button" style="${!isLatest ? "opacity:.75" : ""}">
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;gap:8px"><span class="meta">${esc(p.discipline || "")}</span><div class="row" style="gap:4px">${isLatest ? badge("Latest", "good") : badge("Superseded")}${p.status && p.status !== "Superseded" ? badge(p.status, statusKind(p.status)) : ""}</div></div>
+    <h3 style="font-size:20px">${esc(p.sheet)}${p.revision ? ` <span class="meta" style="font-family:'Libre Caslon Text',Georgia,serif;font-size:15px">${esc(p.revision)}</span>` : ""}</h3>
+    ${newer ? `<div class="meta" style="font-size:13px">Replaced by ${esc(newer.revision || "a newer version")} received ${fmtDate(planRecv(newer))}</div>` : ""}
+    ${p.date && p.date !== planRecv(p) ? `<div class="meta" style="font-size:13px">Dated ${fmtDate(p.date)} on the drawing</div>` : ""}
+    ${p.notes ? `<p class="notes" style="font-size:14px">${esc(p.notes)}</p>` : ""}${firstImage(p.files)}${filesHTML(p.files)}
+  </div>`;
+}
 function vPlans(){
-  if(!data.plans.length) return head("plans") + empty("plans", "No drawings yet", "Upload each set or sheet as a PDF. When a new revision arrives, add it under the same sheet name to keep the history.");
+  const btns = canWrite ? `<button class="btn primary" data-planset>Add drawings received</button>` : "";
+  const header = `<div class="viewhead"><div><h2>Plans</h2><p>${plansView === "sheet" ? "Each drawing with its newest revision on top and the full history underneath." : S.plans.blurb}</p></div><div class="row">${btns}</div></div>`;
+  if(!data.plans.length) return header + empty("plans", "No drawings yet", "When your designer or architect sends drawings, add them here with the date you received them. Upload a whole set at once; each file's sheet name and revision are read from its file name.", btns);
   const disc = [...new Set(data.plans.map(p => p.discipline).filter(Boolean))].sort();
-  const list = data.plans.filter(p => filters.plans === "All" || p.discipline === filters.plans);
-  const groups = {};
-  list.forEach(p => (groups[p.sheet] ||= []).push(p));
-  const sheets = Object.keys(groups).sort((a, b) => a.localeCompare(b, undefined, {numeric:true}));
-  return head("plans") + (disc.length > 1 ? chips("plans", disc) : "") + `<div class="grid">${sheets.map(s => {
-    const revs = groups[s].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.revision || "").localeCompare(a.revision || "", undefined, {numeric:true}));
-    const cur = revs[0], older = revs.slice(1);
-    return `<div class="panel">
-      <div class="card" style="border:0;padding:0" data-edit="plans" data-id="${esc(cur.id)}" tabindex="0" role="button">
-        <div class="row" style="justify-content:space-between"><span class="meta">${esc(cur.discipline || "")}</span>${badge(cur.status, statusKind(cur.status))}</div>
-        <h3>${esc(s)}</h3>
-        <div class="meta">${esc(cur.revision || "Current")}${cur.date ? " · " + fmtDate(cur.date) : ""}${cur.author ? " · " + esc(cur.author) : ""}</div>
-        ${cur.notes ? `<p class="notes">${esc(cur.notes)}</p>` : ""}${firstImage(cur.files)}${filesHTML(cur.files)}
-      </div>
-      ${older.length ? `<details style="margin-top:12px"><summary class="meta" style="cursor:pointer">Earlier revisions (${older.length})</summary>
-        ${older.map(r => `<div class="card" style="margin-top:8px;padding:10px 12px" data-edit="plans" data-id="${esc(r.id)}" tabindex="0" role="button"><b>${esc(r.revision || "Revision")}</b> <span class="meta">${fmtDate(r.date)}</span>${r.notes ? `<p class="notes" style="margin-top:4px">${esc(r.notes)}</p>` : ""}${filesHTML(r.files)}</div>`).join("")}
-      </details>` : ""}
-      ${canWrite ? `<button class="btn ghost" style="margin-top:8px" data-addrev="${esc(s)}" data-disc="${esc(cur.discipline || "")}">Add revision</button>` : ""}
-    </div>`;
-  }).join("")}</div>`;
+  const authors = [...new Set(data.plans.map(p => p.author).filter(Boolean))].sort();
+  const filterOpts = [...(authors.length > 1 ? authors : []), ...(disc.length > 1 ? disc : [])];
+  if(filters.plans !== "All" && !filterOpts.includes(filters.plans)) filters.plans = "All";
+  const list = data.plans.filter(p => filters.plans === "All" || p.discipline === filters.plans || p.author === filters.plans);
+  const latest = latestBySheet();
+  const toggle = `<div class="chips" style="margin:0"><button data-plansview="date" aria-pressed="${plansView === "date"}">By date received</button><button data-plansview="sheet" aria-pressed="${plansView === "sheet"}">By drawing</button></div>`;
+  const controls = `<div class="row" style="justify-content:space-between;gap:10px;margin-bottom:12px"><div>${filterOpts.length ? chips("plans", filterOpts).replace('class="chips"', 'class="chips" style="margin:0"') : ""}</div>${toggle}</div>`;
+  if(plansView === "sheet"){
+    const groups = {};
+    list.forEach(p => (groups[p.sheet] ||= []).push(p));
+    const sheets = Object.keys(groups).sort((a, b) => a.localeCompare(b, undefined, {numeric: true}));
+    return header + controls + `<div class="grid">${sheets.map(sh => {
+      const revs = groups[sh].sort(planSort); const cur = revs[0], older = revs.slice(1);
+      return `<div class="panel">${planCard(cur, latest).replace('<div class="card"', '<div class="card" style="border:0;padding:0"')}
+        <div class="meta" style="margin-top:4px;font-size:13px">Received ${fmtDate(planRecv(cur))}${cur.author ? " from " + esc(cur.author) : ""}</div>
+        ${older.length ? `<details style="margin-top:12px"><summary class="meta" style="cursor:pointer">Earlier revisions (${older.length})</summary>${older.map(r => `<div class="card" style="margin-top:8px;padding:10px 12px" data-edit="plans" data-id="${esc(r.id)}" tabindex="0" role="button"><b>${esc(r.revision || "Earlier version")}</b> <span class="meta">received ${fmtDate(planRecv(r))}</span>${r.notes ? `<p class="notes" style="margin-top:4px">${esc(r.notes)}</p>` : ""}${filesHTML(r.files)}</div>`).join("")}</details>` : ""}
+        ${canWrite ? `<button class="btn ghost" style="margin-top:8px" data-addrev="${esc(sh)}" data-disc="${esc(cur.discipline || "")}" data-author="${esc(cur.author || "")}">Add revision</button>` : ""}</div>`;
+    }).join("")}</div>`;
+  }
+  // By date received: one group per delivery (date + who sent it)
+  const groups = new Map();
+  list.slice().sort(planSort).forEach(p => { const k = planRecv(p) + "|" + (p.author || ""); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(p); });
+  const t = todayISO();
+  return header + controls + [...groups.entries()].map(([k, items]) => {
+    const [d, who] = k.split("|");
+    const days = d ? daysBetween(d, t) : null;
+    const ago = days === null ? "" : days === 0 ? "today" : days === 1 ? "yesterday" : days < 31 ? `${days} days ago` : "";
+    const revs = [...new Set(items.map(p => p.revision).filter(Boolean))];
+    const statuses = [...new Set(items.map(p => p.status).filter(Boolean))];
+    items.sort((a, b) => (a.sheet || "").localeCompare(b.sheet || "", undefined, {numeric: true}));
+    return `<div class="group" style="border-left:3px double var(--accent);padding-left:14px;margin-bottom:26px">
+      <div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px">
+        <h3 style="margin:0">${d ? fmtDate(d) : "Date not recorded"} <span class="meta" style="font-family:'Libre Caslon Text',Georgia,serif;font-size:15px">${esc([who && "from " + who, `${items.length} drawing${items.length > 1 ? "s" : ""}`, revs.length === 1 ? revs[0] : "", ago].filter(Boolean).join(" · "))}</span></h3>
+        <div class="row" style="gap:4px">${statuses.length === 1 ? badge(statuses[0], statusKind(statuses[0])) : ""}${canWrite ? `<button class="btn ghost" style="padding:0 4px;font-size:14px" data-planset data-date="${esc(d)}" data-author="${esc(who)}">+ Add to this set</button>` : ""}</div></div>
+      <div class="grid">${items.map(p => planCard(p, latest)).join("")}</div></div>`;
+  }).join("");
+}
+function openPlanSet(preset){
+  preset = preset || {};
+  const dlg = $("#dlg"); if(dlg.open){ dlg.onclose = null; dlg.close(); }
+  const disciplines = S.plans.fields.find(f => f.k === "discipline").o, statuses = S.plans.fields.find(f => f.k === "status").o;
+  const lastAuthor = preset.author || (data.plans.slice().sort(planSort)[0] || {}).author || "";
+  dlg.innerHTML = `<form id="psForm" method="dialog">
+    <div class="m-head"><h2>Add drawings received</h2><button type="button" class="btn ghost" id="psClose">Close</button></div>
+    <div class="m-body">
+      <div class="f half"><label for="psDate">Date received</label><input id="psDate" type="date" value="${esc(preset.date || todayISO())}"></div>
+      <div class="f half"><label for="psFrom">From</label><input id="psFrom" list="dl-planAuthors" value="${esc(lastAuthor)}" placeholder="e.g. Chen Lau Architects"></div>
+      <div class="f"><label for="psFiles">Drawing files</label><input id="psFiles" type="file" multiple accept=".pdf,image/*,.dwg,.dxf"><span class="meta" style="font-size:13px">Each file becomes one drawing. Its sheet name and revision are read from the file name, for example "A-101 Main Floor Plan Rev B.pdf". You can edit them afterwards.</span></div>
+      <div class="f half"><label for="psDisc">Discipline</label><select id="psDisc"><option value="">From each sheet number (A-, S-, M-…)</option>${disciplines.map(x => `<option>${esc(x)}</option>`).join("")}</select></div>
+      <div class="f half"><label for="psStatus">Status</label><select id="psStatus">${statuses.filter(x => x !== "Superseded").map(x => `<option ${x === "For review" ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></div>
+      <div class="f half"><label for="psRev">Revision for the whole set (optional)</label><input id="psRev" placeholder="e.g. Rev B, or leave blank"></div>
+      <div class="f"><label for="psNote">What changed, or notes about this set (optional)</label><textarea id="psNote" style="min-height:70px"></textarea></div>
+      <p class="uploading f" id="psState"></p>
+    </div>
+    <div class="m-foot"><span></span><div class="row"><button type="button" class="btn" id="psCancel">Cancel</button><button type="submit" class="btn primary" id="psSave">Add drawings</button></div></div></form>${datalists()}`;
+  const close = () => dlg.close();
+  $("#psClose").onclick = close; $("#psCancel").onclick = close;
+  $("#psForm").onsubmit = async e => {
+    e.preventDefault();
+    const files = [...$("#psFiles").files], st = $("#psState");
+    if(!files.length){ st.textContent = "Choose at least one drawing file."; return; }
+    const btn = $("#psSave"); btn.disabled = true;
+    const base = {received: $("#psDate").value || todayISO(), author: $("#psFrom").value.trim(), discipline: $("#psDisc").value, status: $("#psStatus").value, notes: $("#psNote").value.trim(), date: ""};
+    const setRev = $("#psRev").value.trim();
+    const bodies = []; let failed = 0;
+    for(let i = 0; i < files.length; i++){
+      st.textContent = `Uploading ${i + 1} of ${files.length}…`;
+      if(files[i].size > MAX_MB * 1024 * 1024){ failed++; continue; }
+      try { const r = await uploadToStorage(files[i]); const sf = sheetFromFile(files[i].name); bodies.push({...base, discipline: base.discipline || disciplineFromSheet(sf.sheet), sheet: sf.sheet, revision: setRev || sf.revision, files: [r], created: Date.now() + i, updated: Date.now()}); } catch(err){ failed++; }
+    }
+    try { if(bodies.length) await insertMany("plans", bodies); plansView = "date"; close(); toast(`${bodies.length} drawing${bodies.length === 1 ? "" : "s"} added for ${fmtDate(base.received)}${failed ? `; ${failed} failed` : ""}.`); }
+    catch(err){ btn.disabled = false; st.textContent = "Couldn't save. Try again."; }
+  };
+  dlg.showModal();
 }
 
 // ---- Conversations ----
@@ -1228,11 +1500,11 @@ function loadPdfJs(){
   });
   return pdfjsReady;
 }
-async function pdfLines(file){
+async function pdfLines(file, maxPages){
   const lib = await loadPdfJs();
   const doc = await lib.getDocument({data: await file.arrayBuffer()}).promise;
   const lines = [];
-  for(let p = 1; p <= Math.min(doc.numPages, 3); p++){
+  for(let p = 1; p <= Math.min(doc.numPages, maxPages || 3); p++){
     const page = await doc.getPage(p);
     const tc = await page.getTextContent();
     const rows = new Map();
@@ -1274,8 +1546,29 @@ function matchVendor(lines){
   const cand = lines.slice(0, 8).find(l => /[a-z]{3}/i.test(l) && !/quot|estimate|proposal|invoice|prepared\s+for|bill\s+to|page\s+\d|^date|^to\b|^from\b|@|\d{3}[\s.\-]\d{4}/i.test(l) && l.split(/\s+/).length <= 7);
   return {vendor: cand ? cand.replace(/\s{2,}.*/, "") : "", label: "", guessed: true};
 }
+const QUOTE_KEYS = ["vendor", "trade", "subtotal", "hst", "amount", "rangeLow", "rangeHigh", "deposit", "date", "validUntil", "startDate", "duration", "contact", "includes", "excludes", "allowances", "paymentSchedule", "warranty", "notes"];
+const QUOTE_HEAD = /^\s*(?:\d+[.)]\s*)?(scope(?:\s+of\s+(?:work|services))?|work\s+included|description(?:\s+of\s+(?:work|services))?|services(?:\s+included)?|inclusions?|includes?|what'?s\s+included|exclusions?|excludes?|not\s+included|items\s+not\s+included|what'?s\s+not\s+included|allowances?|payment(?:\s+(?:schedule|terms|structure))?|terms\s+of\s+payment|draw\s+schedule|progress\s+payments?|fee\s+schedule|schedule|timeline|project\s+schedule|warranty|guarantee|terms(?:\s+(?:and|&)\s+conditions)?|conditions|notes?|pricing|price|fees?|summary|acceptance|authori[sz]ation|signature|totals?|investment|cost\s+summary|clarifications|assumptions)\b\s*:?/i;
+function quoteSection(lines, re, max){
+  for(let i = 0; i < lines.length; i++){
+    const l = lines[i];
+    if(!re.test(l) || l.replace(re, "").trim().length > 80 && !/:/.test(l.slice(0, 40))) continue;
+    const out = []; const rest = l.replace(re, "").replace(/^[\s:–-]+/, "").trim(); if(rest) out.push(rest);
+    for(let j = i + 1; j < lines.length && out.length < (max || 15); j++){
+      const n = lines[j];
+      // "Payment: 50% deposit, balance on completion." is complete on its own line; only keep going for list items
+      if(rest && j === i + 1 && !/^[\s•·▪●◦\-–*]|^\s*\d{1,3}\s?%|^\s*\d+[.)]\s/.test(n)) break;
+      if(QUOTE_HEAD.test(n) && n.replace(QUOTE_HEAD, "").trim().length < 60) break;
+      if(/^\s*(sub[\s-]?total|total|grand\s+total|h\.?s\.?t|tax|accepted\s+by|signature|signed|date\s*:|page\s+\d)/i.test(n)) break;
+      out.push(n);
+    }
+    const clean = out.map(x => x.replace(/^[\s•·▪●◦\-–*]+/, "").replace(/^\d+[.)]\s+/, "").replace(/\s{2,}\$?\s?[\d,]+(?:\.\d{2})?\s*$/, "").trim()).filter(x => x && x.length > 1);
+    if(clean.length) return clean.join("\n");
+  }
+  return "";
+}
 function parseQuote(lines){
   const out = {};
+  lines = lines.map(l => String(l).replace(/\s+$/, "")).filter(l => l.trim());
   const text = lines.join("\n");
   const lastAmt = s => { const a = amounts(s).filter(n => n > 0); return a.length ? a[a.length - 1] : null; };
   const findLast = (re, skip) => {
@@ -1286,33 +1579,100 @@ function parseQuote(lines){
     }
     return null;
   };
-  const strong = /grand\s+total|total\s+(?:contract\s+)?(?:price|cost|amount|estimate|quote|quotation|investment|project|due|payable)|contract\s+(?:price|sum|amount|total)|quot(?:e|ation|ed)\s+(?:price|amount|total)|estimated?\s+total|project\s+total|total\s+(?:incl|including|with)|final\s+(?:price|total|amount)|amount\s+due/i;
-  out.amount = findLast(strong, /sub[\s-]?total/i) || findLast(/\btotal\b/i, /sub[\s-]?total|total\s+tax|tax\s+total/i);
-  if(!out.amount){ const all = amounts(text).filter(n => n > 0); if(all.length) out.amount = Math.max(...all); }
+  // ----- price -----
+  const strong = /grand\s+total|total\s+(?:contract\s+)?(?:price|cost|amount|estimate|quote|quotation|investment|project|due|payable|fee)|contract\s+(?:price|sum|amount|total)|quot(?:e|ation|ed)\s+(?:price|amount|total)|estimated?\s+total|project\s+total|total\s+(?:incl|including|with)|final\s+(?:price|total|amount)|amount\s+due/i;
+  const strongVal = findLast(strong, /sub[\s-]?total/i);
+  out.amount = strongVal || findLast(/\btotal\b/i, /sub[\s-]?total|total\s+tax|tax\s+total/i);
+  // price ranges such as "$180,000 – $210,000", "between $180k and $210k"
+  const RANGE = /\$\s?([\d,]+(?:\.\d{1,2})?)\s*([kKmM])?\s*(?:-|–|—|to|and)\s*\$?\s?([\d,]+(?:\.\d{1,2})?)\s*([kKmM])?(?![\d%])/;
+  const toN = (v, u) => { let n = parseFloat(String(v).replace(/,/g, "")); if(/k/i.test(u || "")) n *= 1000; if(/m/i.test(u || "")) n *= 1e6; return n; };
+  let rangeLine = lines.find(l => RANGE.test(l) && /estimate|budget|range|total|price|cost|fee|approx|between|anticipat|expect|construction|project|allow/i.test(l) && !/allowance\s*:/i.test(l));
+  if(!rangeLine && !strongVal) rangeLine = lines.find(l => RANGE.test(l));
+  if(rangeLine){
+    const m = rangeLine.match(RANGE); let lo = toN(m[1], m[2] || m[4]), hi = toN(m[3], m[4] || m[2]);
+    if(lo > hi) [lo, hi] = [hi, lo];
+    if(lo >= 1000 && hi > lo && hi / lo < 4 && (!strongVal || strong.test(rangeLine) || /estimate|range|budget|between/i.test(rangeLine))){
+      const incl = /incl(?:uding|udes|\.)?\s+(?:hst|tax)/i.test(rangeLine);
+      out.rangeLow = incl ? r2(lo / (1 + HST_RATE)) : lo; out.rangeHigh = incl ? r2(hi / (1 + HST_RATE)) : hi;
+      out.__range = true; out.__rangeIncl = incl;
+    }
+  }
+  if(!out.amount && !out.__range){ const all = amounts(text).filter(n => n > 0); if(all.length) out.amount = Math.max(...all); }
   const subtotal = afterLabel(lines, /sub[\s-]?total/i, lastAmt) || "";
-  let tax = afterLabel(lines, /\b(h\.?s\.?t|g\.?s\.?t|p\.?s\.?t|sales\s+tax|tax)\b/i, lastAmt, /\btotal\b(?!\s+tax)|tax\s+(id|number|no|registration|#)|registration|business\s+(no|number)|\bbn\b/i) || "";
+  let tax = afterLabel(lines, /\b(h\.?s\.?t|g\.?s\.?t|p\.?s\.?t|sales\s+tax|tax)\b/i, lastAmt, /\btotal\b(?!\s+tax)|tax\s+(id|number|no|registration|#)|registration|business\s+(no|number)|\bbn\b|\d+\s*%\s*$/i) || "";
   if(tax && out.amount && tax >= out.amount) tax = "";
   out.__includesTax = !!(tax && subtotal && Math.abs(num(subtotal) + num(tax) - num(out.amount)) < 1) || /incl(?:uding|udes|\.)?\s+(?:hst|tax)/i.test(text);
-  out.__plusTax = !out.__includesTax && /(plus|\+)\s*(hst|tax|applicable\s+tax)|(hst|taxes?)\s+(extra|not\s+included|excluded|additional)/i.test(text);
-  out.deposit = afterLabel(lines, /deposit|down\s*payment|retainer|upon\s+signing/i, s => { const a = lastAmt(s); if(a && (!out.amount || a < out.amount)) return a; const pc = s.match(/(\d{1,2}(?:\.\d)?)\s?%/); return pc && out.amount ? Math.round(out.amount * parseFloat(pc[1])) / 100 : null; }) || "";
-  out.date = afterLabel(lines, /(?:quote|quotation|estimate|proposal)\s+date|date\s+(?:issued|of\s+quote)|^\s*date\b|dated/i, findDate) || findDate(text) || "";
-  out.validUntil = afterLabel(lines, /valid\s+(?:until|through|thru|to)|expir(?:es|y|ation)/i, findDate) || "";
-  if(!out.validUntil){ const m = text.match(/valid\s+for\s+(\d{1,3})\s+days/i); if(m && out.date) out.validUntil = addDays(out.date, +m[1]); }
-  if(out.amount){
+  out.__plusTax = !out.__includesTax && /(plus|\+)\s*(hst|tax|applicable\s+tax)|(hst|taxes?)\s+(extra|not\s+included|excluded|additional|applicable)/i.test(text);
+  if(out.__range && (!out.amount || !strongVal)){
+    const mid = r2((out.rangeLow + out.rangeHigh) / 2);
+    out.subtotal = mid; out.hst = r2(mid * HST_RATE); out.amount = r2(mid + out.hst);
+  } else if(out.amount){
     if(out.__includesTax){ out.subtotal = num(subtotal) || r2(out.amount / (1 + HST_RATE)); out.hst = num(tax) || r2(out.amount - out.subtotal); }
-    else { out.subtotal = out.amount; out.hst = r2(out.amount * HST_RATE); out.amount = r2(out.subtotal + out.hst); }
+    else { out.subtotal = num(subtotal) && Math.abs(num(subtotal) - out.amount) < 1 ? num(subtotal) : out.amount; out.hst = r2(out.subtotal * HST_RATE); out.amount = r2(out.subtotal + out.hst); }
   }
-  const v = matchVendor(lines); if(v.vendor) out.vendor = v.vendor; out.__vendorGuessed = !!v.guessed; if(v.label) out.trade = v.label === "Other" || v.label === "Supplier" ? "" : v.label;
+  // ----- dates, deposit -----
+  const depLine = lines.find(l => /deposit|down\s*payment|retainer/i.test(l)) || lines.find(l => /(upon|on)\s+signing/i.test(l));
+  if(depLine){ const base = out.subtotal || out.amount; const a = lastAmt(depLine); const pc = depLine.match(/(\d{1,2}(?:\.\d)?)\s?%/);
+    if(a && (!out.amount || a < out.amount)) out.deposit = a; else if(pc && base) out.deposit = Math.round(base * parseFloat(pc[1])) / 100; }
+  if(!out.deposit) out.deposit = afterLabel(lines, /deposit|down\s*payment|retainer|upon\s+signing|on\s+signing/i, s => { const a = lastAmt(s); if(a && (!out.amount || a < out.amount)) return a; const pc = s.match(/(\d{1,2}(?:\.\d)?)\s?%/); const base = out.subtotal || out.amount; return pc && base ? Math.round(base * parseFloat(pc[1])) / 100 : null; }) || "";
+  out.date = afterLabel(lines, /(?:quote|quotation|estimate|proposal)\s+date|date\s+(?:issued|of\s+quote|prepared)|^\s*date\b|dated|issued/i, findDate) || findDate(text) || "";
+  out.validUntil = afterLabel(lines, /valid\s+(?:until|through|thru|to)|expir(?:es|y|ation)|good\s+(?:until|through)/i, findDate) || "";
+  if(!out.validUntil){ const m = text.match(/(?:valid|good|open)\s+(?:for\s+)?(\d{1,3})\s+days/i); if(m && out.date) out.validUntil = addDays(out.date, +m[1]); }
+  const startLine = lines.find(l => /\b(start|commence|begin|mobili[sz]|available\s+to\s+start|anticipated\s+start|tentative\s+start)/i.test(l) && findDate(l));
+  if(startLine) out.startDate = findDate(startLine);
+  // ----- duration -----
+  const DUR = /(\d{1,3})(?:\s*(?:-|–|to)\s*(\d{1,3}))?\s*(weeks?|wks?|months?|working\s+days|business\s+days|days)\b/i;
+  const durLine = lines.find(l => DUR.test(l) && /duration|timeline|schedule|complet|take|approximately|approx|estimated|construction\s+period|on\s+site/i.test(l) && !/valid|payment|net\s+\d|due|deposit|warrant|invoice/i.test(l))
+    || lines.find(l => DUR.test(l) && /weeks?|months?/i.test(l) && !/valid|payment|net\s+\d|due|deposit|warrant|invoice|notice/i.test(l));
+  if(durLine){ const m = durLine.match(DUR); out.duration = `${m[1]}${m[2] ? "–" + m[2] : ""} ${m[3].toLowerCase().replace(/^wks?$/, "weeks").replace(/^week$/, m[2] || +m[1] !== 1 ? "weeks" : "week").replace(/^month$/, m[2] || +m[1] !== 1 ? "months" : "month")}`; }
+  // ----- scope sections -----
+  out.includes = quoteSection(lines, /^\s*(?:\d+[.)]\s*)?(scope(?:\s+of\s+(?:work|services))?|work\s+included|description(?:\s+of\s+(?:work|services))?|services(?:\s+included)?|inclusions?|includes?|what'?s\s+included)\b\s*:?/i, 18);
+  out.excludes = quoteSection(lines, /^\s*(?:\d+[.)]\s*)?(exclusions?|excludes?|not\s+included|items\s+not\s+included|what'?s\s+not\s+included)\b\s*:?/i, 15);
+  out.allowances = quoteSection(lines, /^\s*(?:\d+[.)]\s*)?allowances?\b\s*:?/i, 12) || lines.filter(l => /allowance/i.test(l) && !QUOTE_HEAD.test(l)).slice(0, 8).map(l => l.replace(/^[\s•·\-–*]+/, "").trim()).join("\n");
+  out.paymentSchedule = quoteSection(lines, /^\s*(?:\d+[.)]\s*)?(payment(?:\s+(?:schedule|terms|structure))?|terms\s+of\s+payment|draw\s+schedule|progress\s+payments?|fee\s+schedule)\b\s*:?/i, 10)
+    || lines.filter(l => /\d{1,3}\s?%/.test(l) && /deposit|signing|upon|completion|framing|drywall|draw|substantial|rough-?in|start|permit|milestone|stage|phase/i.test(l)).slice(0, 8).map(l => l.replace(/^[\s•·\-–*]+/, "").trim()).join("\n");
+  const wl = lines.findIndex(l => /warrant|guarantee/i.test(l) && !/^\s*(?:\d+[.)]\s*)?(warranty|guarantee)\s*:?\s*$/i.test(l));
+  const wh = lines.findIndex(l => /^\s*(?:\d+[.)]\s*)?(warranty|guarantee)\s*:?\s*$/i.test(l));
+  if(wl >= 0) out.warranty = lines[wl].replace(/^[\s•·\-–*]+/, "").replace(/^(warranty|guarantee)\s*:\s*/i, "").trim().slice(0, 180);
+  else if(wh >= 0 && lines[wh + 1]) out.warranty = lines[wh + 1].replace(/^[\s•·\-–*]+/, "").trim().slice(0, 180);
+  // ----- vendor, contact, trade -----
+  const v = matchVendor(lines); if(v.vendor) out.vendor = v.vendor; out.__vendorGuessed = !!v.guessed;
+  const ownEmail = lc(project.inboxEmail || "");
+  const em = (text.match(/[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+/g) || []).find(e => lc(e) !== ownEmail);
+  const ph = text.match(PHONE);
+  out.contact = [ph && ph[0].trim(), em].filter(Boolean).join(" · ");
+  const tradeOf = head => /architect/.test(head) ? "Architect" : /interior|designer|design\s+(studio|proposal|services|fees?)|decor/.test(head) ? "Designer" : /engineer|p\.?\s?eng/.test(head) ? "Engineer" : /survey/.test(head) ? "Surveyor" : /general\s+contract|design[\s-]?build|renovation|construction\s+(?:inc|ltd|co|group)|builders?|homes\b/.test(head) ? "General contractor" : /architect/.test(head) ? "Architect" : /interior\s+design|designer|design\s+studio/.test(head) ? "Designer" : /engineer|p\.?\s?eng/.test(head) ? "Engineer" : /survey/.test(head) ? "Surveyor" : /electric/.test(head) ? "Electrical" : /plumb/.test(head) ? "Plumbing" : /hvac|heating|cooling|mechanical/.test(head) ? "HVAC" : /roof/.test(head) ? "Roofing" : /window|door/.test(head) ? "Windows & doors" : /landscap/.test(head) ? "Landscaping" : /millwork|cabinet|kitchen/.test(head) ? "Cabinetry" : /tile|floor/.test(head) ? "Flooring" : /paint/.test(head) ? "Paint" : "";
+  if(v.label && !["Other", "Supplier", "Realtor"].includes(v.label)) out.trade = v.label;
+  else out.trade = (out.vendor && !v.guessed ? tradeOf(lc(out.vendor)) : "") || (out.vendor ? tradeOf(lc(out.vendor)) : "") || tradeOf(lc(lines.slice(0, 25).join(" ")));
+  const qn = text.match(/(?:quote|quotation|estimate|proposal)\s*(?:#|no\.?|number)\s*[:#]?\s*([A-Z0-9][A-Z0-9\-\/]{1,20})/i);
+  if(qn) out.notes = `Quote # ${qn[1]}`;
+  Object.keys(out).forEach(k => { if(out[k] === "" || out[k] == null) delete out[k]; });
   return out;
 }
 function quoteNote(q, fileName){
-  if(!q || !q.amount) return `Couldn't find a price in ${fileName || "the PDF"}. If it's a scanned or photographed quote, enter the price yourself.`;
-  const how = q.__includesTax ? "The quote includes HST." : q.__plusTax ? "The quote says HST is extra, so 13% has been added." : "The quote doesn't mention tax, so the price is assumed to be before HST and 13% has been added. Adjust it if the quote already includes tax.";
-  return `Price read from ${fileName || "the PDF"}: ${money2(q.subtotal)} before HST + ${money2(q.hst)} HST = ${money2(q.amount)} total. ${how} Please check it against the quote${q.validUntil ? `. Valid until ${fmtDate(q.validUntil)}` : ""}.`;
+  const src = fileName || "the quote";
+  if(!q || (!q.amount && !q.__range)) return `Couldn't find a price in ${src}. If it's a scanned or photographed quote, enter the price yourself.${q && Object.keys(q).filter(k => QUOTE_KEYS.includes(k)).length ? " Other details that could be read are filled in below." : ""}`;
+  const how = q.__range ? `The quote gives a range of ${money2(q.rangeLow)}–${money2(q.rangeHigh)} before HST (${money2(q.rangeLow * (1 + HST_RATE))}–${money2(q.rangeHigh * (1 + HST_RATE))} with HST). The midpoint is used as the price so it can be compared with other quotes.`
+    : q.__includesTax ? "The quote includes HST." : q.__plusTax ? "The quote says HST is extra, so 13% has been added." : "The quote doesn't mention tax, so the price is assumed to be before HST and 13% has been added. Adjust it if the quote already includes tax.";
+  const names = {vendor: "vendor", trade: "trade", deposit: "deposit", date: "quote date", validUntil: "valid-until date", startDate: "start date", duration: "duration", contact: "contact", includes: "what's included", excludes: "what's excluded", allowances: "allowances", paymentSchedule: "payment schedule", warranty: "warranty"};
+  const got = Object.keys(names).filter(k => q[k] !== undefined && q[k] !== "" && !(k === "vendor" && q.__vendorGuessed && !q.vendor));
+  const missing = ["validUntil", "startDate", "duration", "includes", "excludes", "paymentSchedule", "warranty"].filter(k => !got.includes(k));
+  return `Read from ${src}: ${money2(q.subtotal)} before HST + ${money2(q.hst)} HST = ${money2(q.amount)}. ${how}${got.length ? ` Also filled in: ${got.map(k => names[k]).join(", ")}.` : ""}${missing.length ? ` Not stated in the quote: ${missing.map(k => names[k]).join(", ")}.` : ""} Please check everything against the quote.`;
+}
+let mammothReady = null;
+function loadMammoth(){
+  if(mammothReady) return mammothReady;
+  mammothReady = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"; sc.onload = () => res(window.mammoth); sc.onerror = () => { mammothReady = null; rej(new Error("word reader failed to load")); }; document.head.appendChild(sc); });
+  return mammothReady;
 }
 async function readQuoteFile(fileOrBlob, name){
-  if(!/pdf/i.test(fileOrBlob.type || "") && !/\.pdf$/i.test(name || "")) return null;
-  try { const lines = await pdfLines(fileOrBlob instanceof File ? fileOrBlob : new File([fileOrBlob], name || "quote.pdf", {type: "application/pdf"})); return lines.length > 2 ? parseQuote(lines) : {}; } catch(e){ return {}; }
+  const isPdf = /pdf/i.test(fileOrBlob.type || "") || /\.pdf$/i.test(name || "");
+  const isDocx = /wordprocessingml/i.test(fileOrBlob.type || "") || /\.docx$/i.test(name || "");
+  try {
+    if(isPdf){ const lines = await pdfLines(fileOrBlob instanceof File ? fileOrBlob : new File([fileOrBlob], name || "quote.pdf", {type: "application/pdf"}), 8); return lines.length > 2 ? parseQuote(lines) : {}; }
+    if(isDocx){ const mm = await loadMammoth(); const r = await mm.extractRawText({arrayBuffer: await fileOrBlob.arrayBuffer()}); const lines = String(r.value || "").split(/\n+/).map(x => x.replace(/\t+/g, "  ").trim()).filter(Boolean); return lines.length > 2 ? parseQuote(lines) : {}; }
+  } catch(e){ return {}; }
+  return null;
 }
 
 function parseInvoice(lines, fileName){
@@ -1361,7 +1721,7 @@ async function handleInvoiceUpload(fileList){
     try {
       let parsed = {};
       const isPdf = /pdf/i.test(f.type) || /\.pdf$/i.test(f.name);
-      if(isPdf){ try { const lines = await pdfLines(f); if(lines.length > 2) parsed = parseInvoice(lines, f.name); else unread++; } catch(e){ unread++; } }
+      if(isPdf){ try { const lines = await pdfLines(f); if(lines.length > 2){ parsed = parseInvoice(lines, f.name); parsed.pendingItems = parseInvoiceItems(lines, parsed).filter(x => x.known || /material|supplies|appliance|fixture/i.test(parsed.category || "")); if((!parsed.category || parsed.category === "Other") && parsed.pendingItems.some(x => x.known)) parsed.category = "Materials & supplies"; } else unread++; } catch(e){ unread++; } }
       else unread++;
       if(!parsed.vendor) parsed.vendor = f.name.replace(/\.[^.]+$/, "").replace(/[_\-]+/g, " ");
       const fileRec = await uploadToStorage(f);
@@ -1374,7 +1734,8 @@ async function handleInvoiceUpload(fileList){
   await loadAll();
   const msg = [`${created.length} invoice${created.length === 1 ? "" : "s"} added`, unread && `${unread} couldn't be read automatically`, failed && `${failed} failed to upload`].filter(Boolean).join(", ");
   toast(msg + ".");
-  if(created.length === 1){ const rec = data.invoices.find(x => x.id === created[0]); if(rec) openForm("invoices", rec); }
+  if(created.length === 1){ const rec = data.invoices.find(x => x.id === created[0]); if(rec){ if((rec.pendingItems || []).length) openMaterialReview(rec, () => openForm("invoices", data.invoices.find(x => x.id === rec.id) || rec)); else openForm("invoices", rec); } }
+  else if(data.invoices.some(x => created.includes(x.id) && (x.pendingItems || []).length)) toast("Some invoices list products. Review them on the Materials page to add them.");
 }
 
 function holdbackPanel(){
@@ -1476,7 +1837,7 @@ async function handleQuoteUpload(files){
     const f = files[i];
     if(f.size > MAX_MB * 1024 * 1024){ toast(`${f.name} is over ${MAX_MB} MB.`); continue; }
     toast(files.length > 1 ? `Uploading ${i + 1} of ${files.length}…` : "Reading the quote…");
-    if(!q){ const r = await readQuoteFile(f, f.name); if(r && r.amount){ q = r; readFrom = f.name; } else if(r && !readFrom){ readFrom = f.name; } }
+    if(!q){ const r = await readQuoteFile(f, f.name); if(r && (r.amount || r.__range)){ q = r; readFrom = f.name; } else if(r && !readFrom){ readFrom = f.name; } }
     try { recs.push(await uploadToStorage(f)); } catch(e){ toast(`${f.name} didn't upload.`); }
   }
   if(!recs.length) return;
@@ -2102,7 +2463,7 @@ function subjectHero(subj){
   const strip = (items, group) => items.length ? `<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">${items.slice(0, 12).map((f, i) => { const u = fileUrl(f.path); return `<a href="${esc(u || "#")}" data-lb="subject|${group}|${i}" style="flex:0 0 auto;display:block;width:92px;height:62px;border-radius:2px;overflow:hidden;background:var(--chip);border:1px solid var(--line)">${u && u !== "#" ? `<img src="${esc(u)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">` : ""}</a>`; }).join("")}${items.length > 12 ? `<a href="#" data-lb="subject|${group}|12" class="meta" style="flex:0 0 auto;align-self:center;padding:0 6px">+${items.length - 12} more</a>` : ""}</div>` : "";
   return `<div class="panel" style="margin-bottom:14px;border-color:var(--accent);box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--accent)">
     <div style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-      <div>${cover && cover !== "#" ? `<a href="${esc(cover)}" data-lb="subject|photo|0"><img src="${esc(cover)}" alt="Our house" style="width:100%;height:240px;object-fit:cover;border-radius:3px;display:block;border:1px solid var(--line)"></a>` : `<div style="height:240px;display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:3px;font-size:56px">🏠</div>`}</div>
+      <div class="hero-photo">${cover && cover !== "#" ? `<a href="${esc(cover)}" data-lb="subject|photo|0" title="View photos"><img src="${esc(cover)}" alt="Our house"></a>` : `<div class="hero-ph" aria-hidden="true">🏠</div>`}</div>
       <div><span class="meta" style="font-variant:small-caps;letter-spacing:.06em">Our house${subj.needsReview ? " · details read from the MLS listing; please check them" : ""}</span>
         <h3 style="font-size:30px;margin:2px 0 4px">${addr ? mapLink(addr) : "Our house"}</h3>
         <div class="meta">${esc([subj.propertyType, subj.style, subj.era].filter(Boolean).join(" · "))}</div>
@@ -2273,7 +2634,7 @@ function lbEnsure(){
   if(lb.el) return lb.el;
   const el = document.createElement("div");
   el.className = "lb"; el.hidden = true; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Photo viewer");
-  el.innerHTML = `<span class="lb-load">Loading…</span><img alt=""><button class="lb-prev" aria-label="Previous photo">‹</button><button class="lb-next" aria-label="Next photo">›</button><button class="lb-x" aria-label="Close">×</button><div class="lb-cap"></div><button class="lb-act" hidden></button>`;
+  el.innerHTML = `<span class="lb-load">Loading…</span><img alt=""><video controls playsinline preload="metadata" hidden></video><button class="lb-prev" aria-label="Previous photo">‹</button><button class="lb-next" aria-label="Next photo">›</button><button class="lb-x" aria-label="Close">×</button><div class="lb-cap"></div><button class="lb-act" hidden></button>`;
   el.addEventListener("click", e => {
     e.stopPropagation();
     if(e.target.closest(".lb-x") || e.target === el) return lbClose();
@@ -2285,6 +2646,7 @@ function lbEnsure(){
   el.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
   el.addEventListener("touchend", e => { if(sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) lbGo(dx < 0 ? 1 : -1); else if(dy > 90 && Math.abs(dy) > Math.abs(dx)) lbClose(); sx = null; });
   el.querySelector("img").addEventListener("load", () => { el.querySelector(".lb-load").hidden = true; });
+  el.querySelector("video").addEventListener("loadeddata", () => { el.querySelector(".lb-load").hidden = true; });
   document.body.appendChild(el); lb.el = el; return el;
 }
 async function lbUrls(paths){
@@ -2302,9 +2664,12 @@ async function lbOpen(items, start, title, action){
 }
 function lbShow(){
   const el = lb.el, f = lb.items[lb.i]; if(!el || !f) return;
-  const img = el.querySelector("img"), u = urlCache[f.path];
+  const img = el.querySelector("img"), vid = el.querySelector("video"), u = urlCache[f.path];
+  const isVid = /^video\//.test(f.type || "") || /\.(mp4|mov|webm|m4v)$/i.test(f.name || "");
   el.querySelector(".lb-load").hidden = false;
-  img.src = u && u !== "#" ? u : ""; img.alt = f.name || "Photo";
+  vid.pause();
+  if(isVid){ img.hidden = true; img.removeAttribute("src"); vid.hidden = false; vid.src = u && u !== "#" ? u : ""; vid.play().catch(() => {}); }
+  else { vid.hidden = true; vid.removeAttribute("src"); img.hidden = false; img.src = u && u !== "#" ? u : ""; img.alt = f.name || "Photo"; }
   el.querySelector(".lb-prev").disabled = lb.i === 0;
   el.querySelector(".lb-next").disabled = lb.i === lb.items.length - 1;
   el.querySelector(".lb-prev").hidden = el.querySelector(".lb-next").hidden = lb.items.length < 2;
@@ -2313,7 +2678,7 @@ function lbShow(){
   [lb.i - 1, lb.i + 1].forEach(j => { const n = lb.items[j]; if(n && urlCache[n.path]){ const pre = new Image(); pre.src = urlCache[n.path]; } });
 }
 function lbGo(d){ const j = lb.i + d; if(j < 0 || j >= lb.items.length) return; lb.i = j; lbShow(); }
-function lbClose(){ if(!lb.el || lb.el.hidden) return; lb.el.hidden = true; lb.el.querySelector("img").src = ""; document.body.style.overflow = ""; if(lb.returnFocus && lb.returnFocus.focus) lb.returnFocus.focus(); }
+function lbClose(){ if(!lb.el || lb.el.hidden) return; lb.el.hidden = true; lb.el.querySelector("img").src = ""; const v = lb.el.querySelector("video"); v.pause(); v.removeAttribute("src"); document.body.style.overflow = ""; if(lb.returnFocus && lb.returnFocus.focus) lb.returnFocus.focus(); }
 
 async function renderCompPdfs(id){
   const c = data.comps.find(x => x.id === id); if(!c) return;
@@ -2347,7 +2712,7 @@ async function saveRenderedPage(btn){
 }
 
 // ---- Inbox ----
-const DESTS = [["invoices","Expenses (invoice)"],["quotes","Quotes"],["plans","Plans"],["contactDoc","Contacts: attach to a contact"],["compNew","Comparables: new comparable"],["compAdd","Comparables: add to one"],["photos","Photos"],["documents","Documents"],["research","Research"],["keep","Keep with the email"]];
+const DESTS = [["invoices","Expenses (invoice)"],["quotes","Quotes"],["plans","Plans"],["ideaDoc","Ideas: a room"],["contactDoc","Contacts: attach to a contact"],["compNew","Comparables: new comparable"],["compAdd","Comparables: add to one"],["photos","Photos"],["documents","Documents"],["research","Research"],["keep","Keep with the email"]];
 const DEST_NAME = Object.fromEntries(DESTS);
 function emailAddr(m){ return lc((m.forwardedFrom && m.forwardedFrom.email) || m.from); }
 function emailContact(m){ const e = emailAddr(m); return data.contacts.find(k => lc(k.email) === e) || null; }
@@ -2381,6 +2746,7 @@ function isCompEmail(m){
 }
 function compKindFor(f){ return isPdfFile(f) ? (/floor|plan|layout/i.test(f.name || "") ? "floor" : "listing") : (/floor|plan|layout/i.test(f.name || "") ? "floor" : "photo"); }
 function suggestDest(m, f){
+  if((isImgFile(f) || isVideoFile(f)) && /\b(idea|ideas|inspo|inspiration|instagram|pinterest|houzz|love this|like this)\b/i.test([m.subject, (m.body || "").slice(0, 1500)].join(" "))) return "ideaDoc";
   if(emailContact(m) && /portfolio|previous\s*work|past\s*(work|projects?)|lookbook|brochure|references?|testimonial|credentials|capabilit|company\s*profile|case\s*stud/i.test((f.name || "") + " " + (m.subject || ""))) return "contactDoc";
   if(isCompEmail(m)){ const c = compForFile(m, f); if(c) return "compAdd"; if(fileAddrKey(f)) return "compNew"; return data.comps.length && !isPdfFile(f) ? "compAdd" : "compNew"; }
   const n = lc((f.name || "") + " " + (m.subject || "")), t = f.type || "";
@@ -2420,7 +2786,7 @@ function vInbox(){
       ${m.body ? `<details style="margin-top:8px"><summary class="meta" style="cursor:pointer">Show message</summary><div class="notes" style="max-height:340px;overflow:auto;border-left:3px double var(--line);padding-left:10px">${esc(m.body)}</div></details>` : ""}
       ${files.length ? `<div style="margin-top:10px;border-top:1px solid var(--line)">${files.map((f, i) => `<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);gap:8px">
           <a class="file" href="${esc(fileUrl(f.path) || "#")}" target="_blank" rel="noopener">${fileIcon(f.type)}<span>${esc(f.name)}</span></a>
-          ${f.filed ? `<span class="badge good">${f.filed === "keep" ? "Kept with email" : "Filed in " + esc(S[f.filed] ? S[f.filed].title : f.filed)}</span>` : canWrite ? `<div class="row" style="gap:6px"><select id="fd-${esc(m.id)}-${i}" aria-label="Where to file ${esc(f.name)}" style="border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:6px 8px">${DESTS.map(([v, l]) => `<option value="${v}" ${v === suggestDest(m, f) ? "selected" : ""}>${l}</option>`).join("")}</select>${compPickers(m, f, i)}${contactPickers(m, f, i)}<button class="btn primary" style="padding:6px 12px" data-filein="${esc(m.id)}" data-idx="${i}">File</button></div>` : ""}
+          ${f.filed ? `<span class="badge good">${f.filed === "keep" ? "Kept with email" : "Filed in " + esc(S[f.filed] ? S[f.filed].title : f.filed)}</span>` : canWrite ? `<div class="row" style="gap:6px"><select id="fd-${esc(m.id)}-${i}" aria-label="Where to file ${esc(f.name)}" style="border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:6px 8px">${DESTS.map(([v, l]) => `<option value="${v}" ${v === suggestDest(m, f) ? "selected" : ""}>${l}</option>`).join("")}</select>${compPickers(m, f, i)}${contactPickers(m, f, i)}${ideaPickers(m, f, i)}<button class="btn primary" style="padding:6px 12px" data-filein="${esc(m.id)}" data-idx="${i}">File</button></div>` : ""}
         </div>`).join("")}</div>` : `<p class="meta" style="margin:8px 0 0">No attachments.</p>`}
       ${(m.uploadErrors || []).length ? `<p class="neg" style="margin:6px 0 0;font-size:14px">Couldn't import: ${m.uploadErrors.map(f => esc(f.name)).join(", ")}. Open the email in Gmail to get these.</p>` : ""}
       ${canWrite ? `<div class="row" style="margin-top:10px">${m.conversationLogged ? `<span class="meta">Saved in Conversations</span>` : `<button class="btn" data-inboxconv="${esc(m.id)}">Save to conversations</button>`}${files.some(f => !f.filed) && isCompEmail(m) ? `<button class="btn primary" data-inboxcomp="${esc(m.id)}">File all to a comparable</button>` : ""}<button class="btn" data-inboxdone="${esc(m.id)}">${m.status === "done" ? "Move back to new" : "Mark done"}</button><button class="btn ghost danger" data-inboxdel="${esc(m.id)}">Delete</button></div>` : ""}
@@ -2434,6 +2800,12 @@ function vInbox(){
 const SEL_STYLE = "border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:6px 8px;max-width:220px";
 function compOptions(selId){ return data.comps.slice().sort((a, b) => (a.address || "").localeCompare(b.address || "")).map(c => `<option value="${esc(c.id)}" ${c.id === selId ? "selected" : ""}>${esc(c.address)}</option>`).join(""); }
 function kindOptions(k){ return [["floor", "Floor plan"], ["photo", "Photo"], ["listing", "MLS listing or document"]].map(([v, l]) => `<option value="${v}" ${v === k ? "selected" : ""}>${l}</option>`).join(""); }
+function ideaPickers(m, f, i){
+  const show = suggestDest(m, f) === "ideaDoc";
+  const t = lc([m.subject, f.name, (m.body || "").slice(0, 1500)].join(" "));
+  const guess = IDEA_ROOMS.find(r => r !== "General" && t.includes(lc(r.split(" / ")[0]))) || (/bath/.test(t) ? "Primary Bathroom" : /kitchen|island|pantry/.test(t) ? "Kitchen" : /closet|wardrobe/.test(t) ? "Primary Walk-in Closet" : /laundry|mudroom/.test(t) ? "Mudroom / Laundry Room" : "General");
+  return `<span id="fz-${esc(m.id)}-${i}" class="row" style="gap:6px;${show ? "" : "display:none"}"><select id="fr-${esc(m.id)}-${i}" aria-label="Which room" style="${SEL_STYLE}">${IDEA_FLOORS.map(([fl, rooms]) => `<optgroup label="${fl || "General"}">${rooms.map(r => `<option ${r === guess ? "selected" : ""}>${esc(r)}</option>`).join("")}</optgroup>`).join("")}</select></span>`;
+}
 function contactPickers(m, f, i){
   const show = suggestDest(m, f) === "contactDoc"; const k = emailContact(m);
   return `<span id="fy-${esc(m.id)}-${i}" class="row" style="gap:6px;${show ? "" : "display:none"}">
@@ -2534,6 +2906,14 @@ async function fileFromInbox(id, idx){
   const k = emailContact(m), company = emailCompany(m) || emailWho(m);
   const mark = async col => { await updRec(m, {files: m.files.map((x, i) => i === idx ? {...x, filed: col} : x)}); await loadAll(); await autoDone(id); };
   if(dest === "keep"){ await mark("keep"); return; }
+  if(dest === "ideaDoc"){
+    const room = (document.getElementById(`fr-${id}-${idx}`) || {}).value || "General";
+    const linkM = (m.body || "").match(/https?:\/\/(?:www\.)?(?:instagram\.com|instagr\.am|pinterest\.[a-z.]+|pin\.it|houzz\.[a-z.]+|tiktok\.com)\/[^\s<>"')]+/i);
+    await insertOne("ideas", {room, source: linkM ? sourceFromLink(linkM[0]) : "Other", title: "", link: linkM ? linkM[0] : "", tags: "", note: m.subject ? "From email: " + m.subject : "", loved: "No", files: [fileRec], created: Date.now(), updated: Date.now()});
+    await mark("ideas");
+    toast(`Added to ${room} ideas.`);
+    return;
+  }
   if(dest === "contactDoc"){
     const cid = (document.getElementById(`fcc-${id}-${idx}`) || {}).value;
     const k = data.contacts.find(x => x.id === cid);
@@ -2558,7 +2938,7 @@ async function fileFromInbox(id, idx){
     toast("Reading the invoice…");
     let parsed = {};
     if(/pdf/i.test(f.type) || /\.pdf$/i.test(f.name)){
-      try { const {data: blob, error} = await sb.storage.from(BUCKET).download(f.path); if(error) throw error; const lines = await pdfLines(new File([blob], f.name, {type: f.type || "application/pdf"})); if(lines.length > 2) parsed = parseInvoice(lines, f.name); } catch(e){}
+      try { const {data: blob, error} = await sb.storage.from(BUCKET).download(f.path); if(error) throw error; const lines = await pdfLines(new File([blob], f.name, {type: f.type || "application/pdf"})); if(lines.length > 2){ parsed = parseInvoice(lines, f.name); parsed.pendingItems = parseInvoiceItems(lines, parsed).filter(x => x.known || /material|supplies|appliance|fixture/i.test(parsed.category || "")); if((!parsed.category || parsed.category === "Other") && parsed.pendingItems.some(x => x.known)) parsed.category = "Materials & supplies"; } } catch(e){}
     }
     if(!parsed.vendor || parsed.vendor === f.name.replace(/\.[^.]+$/, "").replace(/[_\-]+/g, " ")) parsed.vendor = company;
     if(!parsed.category && k && k.label) parsed.category = LABEL_TO_CAT[k.label] || "";
@@ -2567,27 +2947,29 @@ async function fileFromInbox(id, idx){
     const body = {vendor: "", category: "", invoiceNumber: "", budgetLineId: "", date: "", dueDate: "", subtotal: "", tax: "", total: "", status: "Unpaid", paidAmount: "", paidDate: "", notes: "From email: " + m.subject, ...parsed, files: [fileRec], needsReview: true, created: Date.now(), updated: Date.now()};
     const newId = await insertOne("invoices", body);
     await mark("invoices");
-    openForm("invoices", data.invoices.find(x => x.id === newId) || {...body, id: newId});
-    toast("Invoice added to Expenses. Check the details and save.");
+    const newRec = data.invoices.find(x => x.id === newId) || {...body, id: newId};
+    if((newRec.pendingItems || []).length) openMaterialReview(newRec, () => openForm("invoices", data.invoices.find(x => x.id === newId) || newRec));
+    else { openForm("invoices", newRec); toast("Invoice added to Expenses. Check the details and save."); }
     return;
   }
   const lab = k && k.label;
   const presets = {
     quotes: {vendor: company, trade: lab && lab !== "Other" && lab !== "Supplier" && lab !== "Subcontractor" ? lab : "", date: m.date, status: "Received", contact: emailAddr(m), files: [fileRec]},
-    plans: {sheet: f.name.replace(/\.[^.]+$/, "").replace(/_+/g, " "), date: m.date, author: company, status: "For review", discipline: lab === "Engineer" ? "Structural" : lab === "Surveyor" ? "Site & survey" : lab === "Designer" ? "Interior design" : "Architectural", notes: m.subject, files: [fileRec]},
+    plans: {...sheetFromFile(f.name), received: m.date, author: company, status: "For review", discipline: lab === "Engineer" ? "Structural" : lab === "Surveyor" ? "Site & survey" : lab === "Designer" ? "Interior design" : "Architectural", notes: m.subject, files: [fileRec]},
     photos: {date: m.date, caption: m.subject, insideWalls: "No", files: [fileRec]},
     documents: {company, docType: guessDocType(f.name + " " + m.subject), title: f.name, files: [fileRec]},
     research: {title: m.subject, source: "Supplier or contractor", date: m.date, conversation: m.body || "", files: [fileRec]}
   };
   if(dest === "quotes"){
     let q = null;
-    if(/pdf/i.test(f.type) || /\.pdf$/i.test(f.name)){
+    if(/pdf|wordprocessingml/i.test(f.type || "") || /\.(pdf|docx)$/i.test(f.name)){
       toast("Reading the quote…");
       try { const {data: blob, error} = await sb.storage.from(BUCKET).download(f.path); if(!error) q = await readQuoteFile(blob, f.name); } catch(e){}
     }
     if(q){
       const pre = presets.quotes;
-      ["subtotal", "hst", "amount", "deposit", "validUntil"].forEach(k => { if(q[k] !== "" && q[k] != null) pre[k] = q[k]; });
+      QUOTE_KEYS.filter(k => !["vendor", "trade", "contact"].includes(k)).forEach(k => { if(q[k] !== "" && q[k] != null) pre[k] = q[k]; });
+      if(q.contact) pre.contact = [q.contact, pre.contact].filter(Boolean)[0];
       if(q.date && !pre.date) pre.date = q.date;
       if(!pre.trade && q.trade) pre.trade = q.trade;
       if((!pre.vendor || pre.vendor === emailWho(m)) && q.vendor && !q.__vendorGuessed) pre.vendor = q.vendor;
@@ -2609,6 +2991,104 @@ async function deleteEmail(id){
   await run(sb.from("records").delete().eq("id", id));
   await removeFiles((m.files || []).filter(f => !f.filed || f.filed === "keep"), true).catch(() => {});
   await loadAll(); toast("Email deleted from the portal.");
+}
+
+// ---- Ideas (room by room) ----
+const isVideoFile = f => /^video\//.test(f.type || "") || /\.(mp4|mov|webm|m4v)$/i.test(f.name || "");
+const ideaMedia = x => (x.files || []).filter(f => isImgFile(f) || isVideoFile(f));
+const sourceFromLink = u => { const h = String(u || "").toLowerCase(); return /instagram\.com|instagr\.am/.test(h) ? "Instagram" : /pinterest\.|pin\.it/.test(h) ? "Pinterest" : /houzz\./.test(h) ? "Houzz" : /tiktok\./.test(h) ? "TikTok" : /youtube\.|youtu\.be/.test(h) ? "YouTube" : h ? "Website" : ""; };
+const ideaTags = x => String(x.tags || "").split(",").map(t => t.trim()).filter(Boolean);
+function mediaThumb(f, cls){
+  const u = fileUrl(f.path);
+  if(!u || u === "#") return `<div class="${cls || ""}" style="background:var(--chip);min-height:60px"></div>`;
+  return isVideoFile(f) ? `<video class="${cls || ""}" src="${esc(u)}#t=0.1" muted playsinline preload="metadata"></video>` : `<img class="${cls || ""}" src="${esc(u)}" alt="" loading="lazy">`;
+}
+function vIdeas(){
+  const oldNotes = data.research.length ? `<p class="meta" style="margin-top:18px">Your earlier research notes are still saved. <button class="btn ghost" style="padding:0" data-view="research">Open research notes (${data.research.length})</button></p>` : "";
+  if(ideaRoom) return vIdeaRoom(ideaRoom) + oldNotes;
+  const add = canWrite ? `<button class="btn primary" data-ideaadd="">Add ideas</button>` : "";
+  const total = data.ideas.length, loved = data.ideas.filter(x => x.loved === "Yes").length;
+  const header = `<div class="viewhead"><div><h2>Ideas</h2><p>${S.ideas.blurb}</p></div><div class="row">${add}</div></div>`;
+  const tips = `<details class="panel" style="margin-bottom:16px"><summary style="cursor:pointer;font-weight:600">Saving ideas from Instagram</summary>
+    <p style="margin:10px 0 6px"><b>Photos:</b> take a screenshot, or save the image to your phone, then use <b>Add ideas</b> and pick it from your photos.</p>
+    <p style="margin:0 0 6px"><b>Videos and reels:</b> use your phone's screen recording while the video plays, trim it, then add it from your photos. Videos up to ${MAX_MB} MB each work.</p>
+    <p style="margin:0"><b>Links:</b> on a post, tap the share (paper plane) icon, then <b>Copy link</b>, and paste it into the Link box. Saving the picture as well means you'll still have it if the post is ever removed.</p></details>`;
+  const tile = room => {
+    const items = data.ideas.filter(x => x.room === room);
+    const media = items.flatMap(ideaMedia).slice(0, 3);
+    const links = items.filter(x => !ideaMedia(x).length && x.link).length;
+    const collage = media.length ? `<div class="collage ${media.length === 1 ? "one" : ""}">${media.map((f, i) => mediaThumb(f, i === 0 && media.length === 3 ? "first" : "")).join("")}</div>` : `<div class="collage"><div class="rt-empty">${links ? `${links} saved link${links > 1 ? "s" : ""}` : "No ideas yet"}</div></div>`;
+    return `<button class="room-tile" data-idearoom="${esc(room)}">${collage}<div class="rt-name"><b>${esc(room)}</b><span class="meta">${items.length || ""}</span></div></button>`;
+  };
+  return header + tips + (total ? `<p class="meta" style="margin-top:-6px">${total} idea${total > 1 ? "s" : ""}${loved ? `, ${loved} favourite${loved > 1 ? "s" : ""}` : ""}</p>` : "")
+    + IDEA_FLOORS.map(([floor, rooms]) => `<div class="group"><h3>${floor || "General"}</h3><div class="rooms">${rooms.map(tile).join("")}</div></div>`).join("") + oldNotes;
+}
+function vIdeaRoom(room){
+  const all = data.ideas.filter(x => x.room === room).sort((a, b) => num(b.created) - num(a.created));
+  const tags = [...new Set(all.flatMap(ideaTags).map(t => t.toLowerCase()))].sort();
+  const opts = [...(all.some(x => x.loved === "Yes") ? ["Favourites"] : []), ...(all.some(isVideoIdea) ? ["Videos"] : []), ...tags];
+  if(ideaFilter !== "All" && !opts.includes(ideaFilter)) ideaFilter = "All";
+  const list = all.filter(x => ideaFilter === "All" || (ideaFilter === "Favourites" ? x.loved === "Yes" : ideaFilter === "Videos" ? isVideoIdea(x) : ideaTags(x).map(t => t.toLowerCase()).includes(ideaFilter)));
+  const floorOf = (IDEA_FLOORS.find(f => f[1].includes(room)) || [""])[0];
+  const i = IDEA_ROOMS.indexOf(room), prev = IDEA_ROOMS[i - 1], next = IDEA_ROOMS[i + 1];
+  const card = x => {
+    const media = ideaMedia(x), f = media[0], others = (x.files || []).filter(z => !isImgFile(z) && !isVideoFile(z));
+    const src = x.source || sourceFromLink(x.link);
+    const top = f ? `<a class="media" href="${esc(fileUrl(f.path) || "#")}" data-lbidea="${esc(x.id)}">${mediaThumb(f)}${isVideoFile(f) ? `<span class="play"><span>▶</span></span>` : ""}${media.length > 1 ? `<span class="more">+${media.length - 1}</span>` : ""}</a>`
+      : x.link ? `<a class="linkcard" href="${esc(x.link)}" target="_blank" rel="noopener" data-stop><span class="meta" style="font-variant:small-caps;letter-spacing:.05em">${esc(src || "Link")}</span><b style="font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:19px">${esc(x.title || "Saved link")}</b><span class="meta" style="overflow-wrap:anywhere">${esc(String(x.link).replace(/^https?:\/\/(www\.)?/, "").slice(0, 60))}</span></a>` : "";
+    return `<div class="idea">${top}<div class="body">
+      <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0">${x.title && (f || !x.link) ? `<b>${esc(x.title)}</b>` : ""}${src ? `<div class="meta" style="font-size:12.5px">${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener" data-stop>${esc(src === "Website" ? "View source" : "View on " + src)}</a>` : esc(src)}</div>` : ""}</div>
+        ${canWrite ? `<button class="heart ${x.loved === "Yes" ? "on" : ""}" data-ideafav="${esc(x.id)}" aria-label="${x.loved === "Yes" ? "Remove from favourites" : "Add to favourites"}" title="Favourite">${x.loved === "Yes" ? "♥" : "♡"}</button>` : ""}</div>
+      ${x.note ? `<p class="notes" style="margin:4px 0 0;font-size:14px">${esc(x.note)}</p>` : ""}
+      ${ideaTags(x).length ? `<div class="row" style="margin-top:6px">${ideaTags(x).map(t => `<button class="badge" style="border:0;cursor:pointer" data-ideatag="${esc(t.toLowerCase())}">${esc(t)}</button>`).join("")}</div>` : ""}
+      ${others.length ? filesHTML(others) : ""}
+      ${canWrite ? `<div class="row" style="margin-top:6px"><button class="btn ghost" style="padding:0;font-size:13px" data-edit="ideas" data-id="${esc(x.id)}">Edit or move</button></div>` : ""}
+    </div></div>`;
+  };
+  return `<div class="row noprint" style="justify-content:space-between;margin-bottom:6px"><button class="btn ghost" data-idearoom="" style="padding-left:0">← All rooms</button>
+      <div class="row">${prev ? `<button class="btn" data-idearoom="${esc(prev)}">← ${esc(prev)}</button>` : ""}${next ? `<button class="btn" data-idearoom="${esc(next)}">${esc(next)} →</button>` : ""}</div></div>
+    <div class="viewhead"><div><span class="meta">${esc(floorOf || "General")}</span><h2>${esc(room)}</h2><p>${all.length ? `${all.length} idea${all.length > 1 ? "s" : ""}` : "No ideas saved for this room yet."}</p></div><div class="row">${canWrite ? `<button class="btn primary" data-ideaadd="${esc(room)}">Add ideas</button>` : ""}</div></div>
+    ${opts.length ? chips("ideasF", opts).replace(/data-filter="ideasF"/g, 'data-ideafilter="1"').replace(/aria-pressed="(true|false)"/g, "") .replace(new RegExp(`data-val="${ideaFilter.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`), `data-val="${ideaFilter}" aria-pressed="true"`) : ""}
+    ${list.length ? `<div class="board">${list.map(card).join("")}</div>` : all.length ? `<p class="meta">Nothing matches this filter.</p>` : `<div class="empty"><h3>Start the ${esc(room.toLowerCase())} board</h3><p>Add photos, screenshots, screen recordings or links of things you'd love in this room.</p><div class="row">${canWrite ? `<button class="btn primary" data-ideaadd="${esc(room)}">Add ideas</button>` : ""}</div></div>`}`;
+}
+const isVideoIdea = x => ideaMedia(x).some(isVideoFile);
+function openIdeaAdd(room){
+  const dlg = $("#dlg"); if(dlg.open){ dlg.onclose = null; dlg.close(); }
+  dlg.innerHTML = `<form id="iaForm" method="dialog">
+    <div class="m-head"><h2>Add ideas</h2><button type="button" class="btn ghost" id="iaClose">Close</button></div>
+    <div class="m-body">
+      <div class="f half"><label for="iaRoom">Room</label><select id="iaRoom">${IDEA_FLOORS.map(([fl, rooms]) => `<optgroup label="${fl || "General"}">${rooms.map(r => `<option ${r === (room || "General") ? "selected" : ""}>${esc(r)}</option>`).join("")}</optgroup>`).join("")}</select></div>
+      <div class="f half"><label for="iaSource">Where they're from</label><select id="iaSource"><option value="">Work it out from the link</option>${IDEA_SOURCES.map(x => `<option>${esc(x)}</option>`).join("")}</select></div>
+      <div class="f"><label for="iaFiles">Photos and videos</label><input id="iaFiles" type="file" multiple accept="image/*,video/*"><span class="meta" style="font-size:13px">Pick as many as you like. Each becomes its own idea, with the details below. Videos up to ${MAX_MB} MB each.</span></div>
+      <div class="f"><label for="iaLink">Link (optional)</label><input id="iaLink" type="url" placeholder="https://www.instagram.com/p/…"><span class="meta" style="font-size:13px">You can save just a link, with no photo.</span></div>
+      <div class="f"><label for="iaNote">What we like about it (optional)</label><textarea id="iaNote" style="min-height:70px"></textarea></div>
+      <div class="f half"><label for="iaTags">Tags (optional)</label><input id="iaTags" placeholder="e.g. tile, lighting"></div>
+      <div class="f half"><label for="iaLoved">Favourite?</label><select id="iaLoved"><option value="No">No</option><option value="Yes">Yes ♥</option></select></div>
+      <p class="uploading f" id="iaState"></p>
+    </div>
+    <div class="m-foot"><span></span><div class="row"><button type="button" class="btn" id="iaCancel">Cancel</button><button type="submit" class="btn primary" id="iaSave">Save</button></div></div></form>`;
+  const close = () => dlg.close();
+  $("#iaClose").onclick = close; $("#iaCancel").onclick = close;
+  $("#iaForm").onsubmit = async e => {
+    e.preventDefault();
+    const files = [...$("#iaFiles").files], link = $("#iaLink").value.trim(), st = $("#iaState");
+    if(!files.length && !link){ st.textContent = "Add at least one photo, video or link."; return; }
+    const btn = $("#iaSave"); btn.disabled = true;
+    const base = {room: $("#iaRoom").value, source: $("#iaSource").value || sourceFromLink(link) || (files.length ? "Instagram" : ""), title: "", link, tags: $("#iaTags").value.trim(), note: $("#iaNote").value.trim(), loved: $("#iaLoved").value};
+    const bodies = []; let failed = 0;
+    for(let i = 0; i < files.length; i++){
+      const f = files[i]; st.textContent = `Uploading ${i + 1} of ${files.length}${isVideoFile(f) ? " (videos can take a little longer)" : ""}…`;
+      if(f.size > MAX_MB * 1024 * 1024){ failed++; continue; }
+      try { const r = await uploadToStorage(f); bodies.push({...base, files: [r], created: Date.now() + i, updated: Date.now()}); } catch(err){ failed++; }
+    }
+    if(!files.length && link) bodies.push({...base, files: [], created: Date.now(), updated: Date.now()});
+    try {
+      if(bodies.length) await insertMany("ideas", bodies);
+      close(); ideaRoom = base.room; ideaFilter = "All"; render(); window.scrollTo(0, 0);
+      toast(`${bodies.length} idea${bodies.length === 1 ? "" : "s"} added to ${base.room}${failed ? `; ${failed} couldn't be uploaded (over ${MAX_MB} MB or failed)` : ""}.`);
+    } catch(err){ btn.disabled = false; st.textContent = "Couldn't save. Try again."; }
+  };
+  dlg.showModal();
 }
 
 // ---- Contacts ----
@@ -2880,9 +3360,12 @@ function datalists(){
     people: uniq([...data.contacts.map(k => k.name), ...data.conversations.map(c => c.person)]),
     companies: uniq(data.companies.map(c => c.name)),
     sheets: uniq(data.plans.map(p => p.sheet)),
+    planAuthors: uniq([...data.plans.map(p => p.author), ...data.companies.filter(c => ["Architect", "Designer", "Engineer", "Surveyor"].includes(c.label)).map(c => c.name)]),
     researchTopics: uniq([...RESEARCH_TOPICS, ...data.research.map(x => x.topic)]),
     compAreas: uniq(data.comps.map(c => c.area)),
     compStyles: uniq(["2-storey", "2½-storey", "3-storey", "1½-storey", "Bungalow", "Backsplit", "Sidesplit", ...data.comps.map(c => c.style), ...data.subject.map(c => c.style)]),
+    materialRooms: [...MATERIAL_ROOMS, ...uniq(data.materials.map(m => m.room)).filter(r => !MATERIAL_ROOMS.includes(r))],
+    itemTypes: uniq([...ITEM_TYPES.map(t => t[0]), ...data.materials.map(m => m.itemType)]),
     rooms: uniq([...data.materials, ...data.photos, ...data.punch, ...data.selections, ...data.warranties].map(m => m.room))
   };
   return Object.entries(lists).map(([k, v]) => `<datalist id="dl-${k}">${v.map(o => `<option value="${esc(o)}">`).join("")}</datalist>`).join("");
@@ -2988,15 +3471,15 @@ function openForm(col, rec, preset){
           } catch(e){}
           st.textContent = "";
         }
-        if(col === "quotes" && /pdf/i.test(file.type || "") || col === "quotes" && /\.pdf$/i.test(file.name)){
+        if(col === "quotes" && (/pdf|wordprocessingml/i.test(file.type || "") || /\.(pdf|docx)$/i.test(file.name))){
           const amtEl = dlg.querySelector('[name="amount"]');
           if(amtEl && !amtEl.value){
-            st.textContent = "Reading the price…";
+            st.textContent = "Reading the quote…";
             const q = await readQuoteFile(file, file.name);
             st.textContent = "";
             if(q){
               const fill = (k, v) => { const el = dlg.querySelector(`[name="${k}"]`); if(el && !el.value && v !== "" && v != null) el.value = typeof v === "number" ? v.toFixed(2).replace(/\.00$/, "") : v; };
-              fill("subtotal", q.subtotal); fill("hst", q.hst); fill("amount", q.amount); fill("deposit", q.deposit); fill("validUntil", q.validUntil); fill("date", q.date); fill("vendor", q.vendor); fill("trade", q.trade);
+              QUOTE_KEYS.forEach(k => { if(!(k === "vendor" && q.__vendorGuessed && !q.vendor)) fill(k, q[k]); });
               let note = $("#readNote");
               if(!note){ note = document.createElement("p"); note.className = "banner f"; note.id = "readNote"; note.style.margin = "0"; dlg.querySelector(".m-body").prepend(note); }
               note.textContent = quoteNote(q, file.name);
@@ -3092,6 +3575,15 @@ async function starter(kind){
 
 // ---------- events ----------
 document.addEventListener("click", e => {
+  const lbi = e.target.closest("[data-lbidea]");
+  if(lbi){
+    e.preventDefault();
+    const x = data.ideas.find(z => z.id === lbi.dataset.lbidea); if(!x) return;
+    const room = data.ideas.filter(z => z.room === x.room).sort((a, b) => num(b.created) - num(a.created));
+    const items = room.flatMap(ideaMedia); const start = items.findIndex(f => f.path === (ideaMedia(x)[0] || {}).path);
+    lbOpen(items, Math.max(0, start), x.room);
+    return;
+  }
   const lbl = e.target.closest("[data-lb]");
   if(lbl){
     e.preventDefault();
@@ -3121,7 +3613,7 @@ document.addEventListener("click", e => {
   if(e.target.closest("[data-photodelsel]")){ deletePhotos([...photoPicked]).then(() => { if(!photoPicked.size){ photoSelect = false; render(); } }).catch(() => toast("Couldn't delete. Try again.")); return; }
   if(e.target.closest("[data-stop]")) return;
   const v = e.target.closest("[data-view]");
-  if(v){ lbClose(); view = v.dataset.view; compareTrade = null; compDetail = null; photoSelect = false; photoPicked.clear(); render(); window.scrollTo(0, 0); return; }
+  if(v){ lbClose(); ideaRoom = null; ideaFilter = "All"; view = v.dataset.view; compareTrade = null; compDetail = null; photoSelect = false; photoPicked.clear(); render(); window.scrollTo(0, 0); return; }
   const cmpB = e.target.closest("[data-compare]");
   if(cmpB){ compareTrade = cmpB.dataset.compare || null; render(); window.scrollTo(0, 0); return; }
   const acc = e.target.closest("[data-accept]");
@@ -3139,6 +3631,8 @@ document.addEventListener("click", e => {
     if(col === "selections") preset.status = "To decide";
     if(col === "punch"){ preset.status = "Open"; preset.priority = "Normal"; preset.found = todayISO(); }
     if(col === "comps"){ preset.status = "Sold"; preset.include = "Yes"; }
+    if(col === "plans"){ openPlanSet(); return; }
+    if(col === "ideas"){ openIdeaAdd(ideaRoom || ""); return; }
     if(col === "research"){ preset.date = todayISO(); if(a.dataset.topic) preset.topic = a.dataset.topic; }
     if(col === "photos"){ openPhotoUpload(); return; }
     if(col === "materials") preset.status = "Specified";
@@ -3147,6 +3641,24 @@ document.addEventListener("click", e => {
   if(e.target.closest("[data-paste]")){ openPaste(); return; }
   if(e.target.closest("[data-export]")){ exportInvoices(); return; }
   if(e.target.closest("[data-photoupload]")){ openPhotoUpload(); return; }
+  const mv = e.target.closest("[data-matview]");
+  if(mv){ materialsView = mv.dataset.matview; render(); return; }
+  const mr = e.target.closest("[data-matreview]");
+  if(mr){ const inv = data.invoices.find(x => x.id === mr.dataset.matreview); if(inv) openMaterialReview(inv); return; }
+  const ps = e.target.closest("[data-planset]");
+  if(ps){ openPlanSet({date: ps.dataset.date || "", author: ps.dataset.author || ""}); return; }
+  const pv = e.target.closest("[data-plansview]");
+  if(pv){ plansView = pv.dataset.plansview; render(); return; }
+  const ir = e.target.closest("[data-idearoom]");
+  if(ir){ ideaRoom = ir.dataset.idearoom || null; ideaFilter = "All"; lbClose(); render(); window.scrollTo(0, 0); return; }
+  const ia = e.target.closest("[data-ideaadd]");
+  if(ia){ openIdeaAdd(ia.dataset.ideaadd || ideaRoom || ""); return; }
+  const ifv = e.target.closest("[data-ideafav]");
+  if(ifv){ const x = data.ideas.find(z => z.id === ifv.dataset.ideafav); if(x) updRec(x, {loved: x.loved === "Yes" ? "No" : "Yes"}).then(loadAll).catch(() => toast("Couldn't save. Try again.")); return; }
+  const ifl = e.target.closest("[data-ideafilter]");
+  if(ifl){ ideaFilter = ifl.dataset.val || "All"; render(); return; }
+  const itg = e.target.closest("[data-ideatag]");
+  if(itg){ ideaFilter = itg.dataset.ideatag; render(); return; }
   const cdb = e.target.closest("[data-contactdocs]");
   if(cdb){ openContactDocs(cdb.dataset.contactdocs); return; }
   const cpo = e.target.closest("[data-comp]");
@@ -3202,7 +3714,7 @@ document.addEventListener("click", e => {
     return;
   }
   const r = e.target.closest("[data-addrev]");
-  if(r){ openForm("plans", null, {sheet: r.dataset.addrev, discipline: r.dataset.disc, date: todayISO(), status: "For review"}); return; }
+  if(r){ openForm("plans", null, {sheet: r.dataset.addrev, discipline: r.dataset.disc, author: r.dataset.author || "", received: todayISO(), status: "For review"}); return; }
   const ed = e.target.closest("[data-edit]");
   if(ed){ const rec = data[ed.dataset.edit].find(x => x.id === ed.dataset.id); if(rec) openForm(ed.dataset.edit, rec); return; }
   if(e.target.closest("[data-project]")){ openForm("project", Object.keys(project).length ? project : null); return; }
@@ -3219,7 +3731,7 @@ document.addEventListener("input", e => {
   const none = $("#researchNone"); if(none) none.hidden = shown > 0;
 });
 document.addEventListener("change", e => {
-  if(/^fd-/.test(e.target.id || "")){ const rest = e.target.id.slice(3); const fx = document.getElementById("fx-" + rest); if(fx) fx.style.display = e.target.value === "compAdd" ? "" : "none"; const fy = document.getElementById("fy-" + rest); if(fy) fy.style.display = e.target.value === "contactDoc" ? "" : "none"; return; }
+  if(/^fd-/.test(e.target.id || "")){ const rest = e.target.id.slice(3); const fx = document.getElementById("fx-" + rest); if(fx) fx.style.display = e.target.value === "compAdd" ? "" : "none"; const fy = document.getElementById("fy-" + rest); if(fy) fy.style.display = e.target.value === "contactDoc" ? "" : "none"; const fz = document.getElementById("fz-" + rest); if(fz) fz.style.display = e.target.value === "ideaDoc" ? "" : "none"; return; }
   if(e.target.id === "subjListing" || e.target.id === "subjFloors"){ const fl = [...e.target.files], mode = e.target.id === "subjListing" ? "listing" : "floors"; e.target.value = ""; handleSubjectUpload(fl, mode).catch(() => toast("Something went wrong uploading. Try again.")); return; }
   if(e.target.id === "compUpload"){ const fl = [...e.target.files]; e.target.value = ""; handleCompUpload(fl).catch(() => toast("Something went wrong uploading. Try again.")); return; }
   if(e.target.id === "compSort"){ compSort = e.target.value; render(); return; }
