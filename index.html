@@ -755,6 +755,10 @@ const data = Object.fromEntries(COLS.map(c => [c, []]));
 let project = {}, projectId = null;
 let sb = null, session = null, live = false, member = null, canWrite = true, connecting = true, view = "overview", authMsg = "", started = false;
 let compareTrade = null;
+let role = "full";
+const TEAM_VIEWS = ["selections", "plans", "materials", "ideas"];
+const allowedView = v => role !== "team" || TEAM_VIEWS.includes(v);
+const navFor = () => NAV.map(g => g.filter(allowedView)).filter(g => g.length);
 let compDetail = null, compLayout = "rows", compSort = "date";
 let photoSelect = false; const photoPicked = new Set();
 let ideaRoom = null, ideaFilter = "All";
@@ -826,6 +830,7 @@ async function startSession(){
   if(started) return; started = true;
   const {data: ok, error} = await sb.rpc("is_member");
   member = !error && ok === true; canWrite = member;
+  if(member){ try { const {data: r, error: re} = await sb.rpc("member_role"); role = !re && r === "team" ? "team" : "full"; } catch(e){ role = "full"; } }
   if(!member){ connecting = false; render(); return; }
   connecting = false;
   await loadAll();
@@ -874,17 +879,18 @@ function authScreen(){
 // ---------- rendering ----------
 function render(){
   $("#brandName").textContent = PORTAL_NAME;
-  $("#brandSub").textContent = project.address || "";
+  $("#brandSub").textContent = role === "team" ? "Design team access" : (project.address || "");
   document.title = PORTAL_NAME;
   const counts = {quotes:data.quotes.length, changeOrders:data.changeOrders.filter(c => c.status === "Pending").length};
   counts.punch = data.punch.filter(x => x.status !== "Closed").length;
   counts.inbox = data.inbox.filter(x => x.status === "new").length;
-  $("#tabs").innerHTML = NAV.map(g => g.map(v => {
+  if(!allowedView(view)) view = role === "team" ? TEAM_VIEWS[0] : "overview";
+  $("#tabs").innerHTML = navFor().map(g => g.map(v => {
     const label = v === "overview" ? "Overview" : S[v].title;
     const c = v === "changeOrders" && counts.changeOrders ? `<span class="count">${counts.changeOrders} pending</span>` : v === "punch" && counts.punch ? `<span class="count">${counts.punch} open</span>` : v === "inbox" && counts.inbox ? `<span class="count">${counts.inbox} new</span>` : "";
     return `<button data-view="${v}" ${v === view ? 'aria-current="page"' : ""}>${label}${c}</button>`;
   }).join("")).join('<span class="tabsep" aria-hidden="true"></span>');
-  $("#navSelect").innerHTML = NAV.map((g, i) => { const opts = g.map(v => { const label = v === "overview" ? "Overview" : S[v].title; const c = v === "changeOrders" && counts.changeOrders ? ` (${counts.changeOrders} pending)` : v === "punch" && counts.punch ? ` (${counts.punch} open)` : v === "inbox" && counts.inbox ? ` (${counts.inbox} new)` : ""; return `<option value="${v}" ${v === view ? "selected" : ""}>${label}${c}</option>`; }).join(""); return NAV_NAMES[i] ? `<optgroup label="${NAV_NAMES[i]}">${opts}</optgroup>` : opts; }).join("");
+  $("#navSelect").innerHTML = navFor().map((g, i) => { const opts = g.map(v => { const label = v === "overview" ? "Overview" : S[v].title; const c = v === "changeOrders" && counts.changeOrders ? ` (${counts.changeOrders} pending)` : v === "punch" && counts.punch ? ` (${counts.punch} open)` : v === "inbox" && counts.inbox ? ` (${counts.inbox} new)` : ""; return `<option value="${v}" ${v === view ? "selected" : ""}>${label}${c}</option>`; }).join(""); return NAV_NAMES[i] ? `<optgroup label="${NAV_NAMES[i]}">${opts}</optgroup>` : opts; }).join("");
   const m = $("#main");
   $("#signOut").hidden = !session;
   const gate = authScreen();
@@ -925,7 +931,23 @@ function money3(){
   const paid = data.invoices.length ? sum(data.invoices, invPaid) : sum(data.budget, b => b.paid);
   return {budget, lineBudget, coApproved, committed, paid};
 }
+function vOverviewTeam(){
+  const t = todayISO();
+  const tasks = data.tasks.filter(x => x.start && x.end);
+  const li = (col, x, left, right) => `<li><button data-edit="${col}" data-id="${esc(x.id)}">${left}</button><span class="meta">${right}</span></li>`;
+  const list = (title, items, emptyText) => `<div class="panel"><h3>${title}</h3>${items.length ? `<ul>${items.join("")}</ul>` : `<p class="meta">${emptyText}</p>`}</div>`;
+  return `<section class="hero"><div><h1>${PORTAL_NAME}</h1>${ORNAMENT}<div class="addr">Design team view: plans, selections, materials, ideas, photos and the schedule.</div></div></section>
+    <div class="ov">
+      ${list("Happening now", tasks.filter(x => x.start <= t && x.end >= t).map(x => li("tasks", x, esc(x.name), "until " + fmtShort(x.end))), "Nothing scheduled for today.")}
+      ${list("Coming up", tasks.filter(x => x.start > t).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 5).map(x => li("tasks", x, esc(x.name), "starts " + fmtShort(x.start))), "No upcoming tasks.")}
+      ${list("Selections due", data.selections.filter(x => x.status !== "Decided" && x.status !== "Ordered").sort((a, b) => (a.decideBy || "9").localeCompare(b.decideBy || "9")).slice(0, 6).map(x => li("selections", x, esc(x.item), x.decideBy ? (x.decideBy < t ? `<span class="neg">overdue</span>` : "by " + fmtShort(x.decideBy)) : "")), "Nothing waiting on a decision.")}
+      ${list("Latest drawings", data.plans.slice().sort((a, b) => (planRecv(b) || "").localeCompare(planRecv(a) || "")).slice(0, 5).map(x => li("plans", x, esc(x.sheet) + (x.revision ? ` <span class="meta">${esc(x.revision)}</span>` : ""), fmtShort(planRecv(x)))), "No drawings yet.")}
+      ${list("Inspections", data.permits.filter(x => x.status === "Booked" || /Failed/.test(x.status || "")).slice(0, 5).map(x => li("permits", x, esc(x.name), /Failed/.test(x.status || "") ? `<span class="neg">re-inspection</span>` : "booked " + fmtShort(x.date))), "No inspections booked.")}
+      ${list("Punch list", data.punch.filter(x => x.status !== "Closed").slice(0, 5).map(x => li("punch", x, esc(x.item), esc(x.status || "Open"))), "Nothing open.")}
+    </div>`;
+}
 function vOverview(){
+  if(role === "team") return vOverviewTeam();
   const t = todayISO();
   const {budget, committed, paid, coApproved} = money3();
   const scale = Math.max(budget, committed, paid, 1);
@@ -2788,6 +2810,7 @@ function vInbox(){
           <a class="file" href="${esc(fileUrl(f.path) || "#")}" target="_blank" rel="noopener">${fileIcon(f.type)}<span>${esc(f.name)}</span></a>
           ${f.filed ? `<span class="badge good">${f.filed === "keep" ? "Kept with email" : "Filed in " + esc(S[f.filed] ? S[f.filed].title : f.filed)}</span>` : canWrite ? `<div class="row" style="gap:6px"><select id="fd-${esc(m.id)}-${i}" aria-label="Where to file ${esc(f.name)}" style="border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:6px 8px">${DESTS.map(([v, l]) => `<option value="${v}" ${v === suggestDest(m, f) ? "selected" : ""}>${l}</option>`).join("")}</select>${compPickers(m, f, i)}${contactPickers(m, f, i)}${ideaPickers(m, f, i)}<button class="btn primary" style="padding:6px 12px" data-filein="${esc(m.id)}" data-idx="${i}">File</button></div>` : ""}
         </div>`).join("")}</div>` : `<p class="meta" style="margin:8px 0 0">No attachments.</p>`}
+      ${linkIdeasHTML(m)}
       ${(m.uploadErrors || []).length ? `<p class="neg" style="margin:6px 0 0;font-size:14px">Couldn't import: ${m.uploadErrors.map(f => esc(f.name)).join(", ")}. Open the email in Gmail to get these.</p>` : ""}
       ${canWrite ? `<div class="row" style="margin-top:10px">${m.conversationLogged ? `<span class="meta">Saved in Conversations</span>` : `<button class="btn" data-inboxconv="${esc(m.id)}">Save to conversations</button>`}${files.some(f => !f.filed) && isCompEmail(m) ? `<button class="btn primary" data-inboxcomp="${esc(m.id)}">File all to a comparable</button>` : ""}<button class="btn" data-inboxdone="${esc(m.id)}">${m.status === "done" ? "Move back to new" : "Mark done"}</button><button class="btn ghost danger" data-inboxdel="${esc(m.id)}">Delete</button></div>` : ""}
     </div>`;
@@ -2800,10 +2823,45 @@ function vInbox(){
 const SEL_STYLE = "border:1px solid var(--line);background:var(--paper);border-radius:3px;padding:6px 8px;max-width:220px";
 function compOptions(selId){ return data.comps.slice().sort((a, b) => (a.address || "").localeCompare(b.address || "")).map(c => `<option value="${esc(c.id)}" ${c.id === selId ? "selected" : ""}>${esc(c.address)}</option>`).join(""); }
 function kindOptions(k){ return [["floor", "Floor plan"], ["photo", "Photo"], ["listing", "MLS listing or document"]].map(([v, l]) => `<option value="${v}" ${v === k ? "selected" : ""}>${l}</option>`).join(""); }
+function guessIdeaRoom(text){
+  const t = lc(text);
+  const exact = IDEA_ROOMS.slice().sort((a, b) => b.length - a.length).find(r => r !== "General" && (t.includes(lc(r)) || t.includes(lc(r.split(" / ")[0]))));
+  if(exact) return exact;
+  return /powder/.test(t) ? "Powder Room" : /ensuite|primary\s+bath|master\s+bath/.test(t) ? "Primary Bathroom" : /closet|wardrobe/.test(t) ? "Primary Walk-in Closet" : /bath/.test(t) ? "2nd Bathroom" : /kitchen|island|pantry/.test(t) ? "Kitchen" : /laundry|mudroom/.test(t) ? "Mudroom / Laundry Room" : /foyer|entry|vestibule/.test(t) ? "Entrance" : /office|study|library/.test(t) ? "Library / Study" : /basement|rec\s?room/.test(t) ? "Rec Room" : "General";
+}
+const IDEA_LINK_RE = /https?:\/\/(?:www\.|m\.)?(?:instagram\.com|instagr\.am|pinterest\.[a-z.]+|pin\.it|houzz\.[a-z.]+|tiktok\.com|vm\.tiktok\.com|youtube\.com|youtu\.be|archdigest\.com|dwell\.com|remodelista\.com|domino\.com|elledecor\.com|houseandgarden\.co\.uk|apartmenttherapy\.com)\/[^\s<>"')\]]+/gi;
+// Links worth saving as ideas, cleaned of tracking parameters (Instagram's igsh=, utm_ and similar)
+function ideaLinks(m){
+  const found = String(m.body || "").match(IDEA_LINK_RE) || [];
+  const clean = u => { try { const x = new URL(u.replace(/[.,;:!?]+$/, "")); [...x.searchParams.keys()].forEach(k => { if(/^(igsh|igshid|utm_|fbclid|si|feature|mibextid|_r)/i.test(k)) x.searchParams.delete(k); }); return x.toString().replace(/\?$/, ""); } catch(e){ return u; } };
+  return [...new Set(found.map(clean))].slice(0, 6);
+}
+function linkIdeasHTML(m){
+  const links = ideaLinks(m); if(!links.length) return "";
+  const saved = m.savedLinks || [];
+  const room = guessIdeaRoom([m.subject, (m.body || "").slice(0, 600)].join(" "));
+  const sel = (id) => `<select id="${id}" aria-label="Which room" style="${SEL_STYLE}">${IDEA_FLOORS.map(([fl, rooms]) => `<optgroup label="${fl || "General"}">${rooms.map(r => `<option ${r === room ? "selected" : ""}>${esc(r)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+  return `<div style="margin-top:10px;border-top:1px solid var(--line)">${links.map((u, j) => { const src = sourceFromLink(u); const done = saved.includes(u);
+    return `<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);gap:8px">
+      <a class="file" href="${esc(u)}" target="_blank" rel="noopener" data-stop>🔗<span>${esc(src && src !== "Website" ? src + " · " : "")}${esc(u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 46))}</span></a>
+      ${done ? `<span class="badge good">Saved to Ideas</span>` : canWrite ? `<div class="row" style="gap:6px">${sel(`fl-${esc(m.id)}-${j}`)}<button class="btn primary" style="padding:6px 12px" data-savelink="${esc(m.id)}" data-j="${j}">Save as idea</button></div>` : ""}</div>`; }).join("")}</div>`;
+}
+async function saveLinkIdea(id, j){
+  const m = data.inbox.find(x => x.id === id); if(!m) return;
+  const u = ideaLinks(m)[j]; if(!u) return;
+  const room = (document.getElementById(`fl-${id}-${j}`) || {}).value || guessIdeaRoom(m.subject || "");
+  const note = String(m.subject || "").replace(/^\s*(fwd?|fw|re)\s*:\s*/i, "").replace(/^\s*idea\s*[:\-–]\s*/i, "").trim();
+  await insertOne("ideas", {room, source: sourceFromLink(u), title: "", link: u, tags: "", note: note && lc(note) !== lc(room) ? note : "", loved: "No", files: [], created: Date.now(), updated: Date.now()});
+  const savedLinks = [...(m.savedLinks || []), u];
+  const allLinksDone = ideaLinks(m).every(x => savedLinks.includes(x)), allFilesDone = (m.files || []).every(f => f.filed);
+  await updRec(m, {savedLinks, ...(m.status === "new" && allLinksDone && allFilesDone ? {status: "done"} : {})});
+  await loadAll();
+  toast(`Saved to ${room} ideas${m.status === "new" && allLinksDone && allFilesDone ? ", and the email moved to Done" : ""}.`);
+}
 function ideaPickers(m, f, i){
   const show = suggestDest(m, f) === "ideaDoc";
   const t = lc([m.subject, f.name, (m.body || "").slice(0, 1500)].join(" "));
-  const guess = IDEA_ROOMS.find(r => r !== "General" && t.includes(lc(r.split(" / ")[0]))) || (/bath/.test(t) ? "Primary Bathroom" : /kitchen|island|pantry/.test(t) ? "Kitchen" : /closet|wardrobe/.test(t) ? "Primary Walk-in Closet" : /laundry|mudroom/.test(t) ? "Mudroom / Laundry Room" : "General");
+  const guess = guessIdeaRoom(t) !== "General" ? guessIdeaRoom(t) : (/bath/.test(t) ? "Primary Bathroom" : /kitchen|island|pantry/.test(t) ? "Kitchen" : /closet|wardrobe/.test(t) ? "Primary Walk-in Closet" : /laundry|mudroom/.test(t) ? "Mudroom / Laundry Room" : "General");
   return `<span id="fz-${esc(m.id)}-${i}" class="row" style="gap:6px;${show ? "" : "display:none"}"><select id="fr-${esc(m.id)}-${i}" aria-label="Which room" style="${SEL_STYLE}">${IDEA_FLOORS.map(([fl, rooms]) => `<optgroup label="${fl || "General"}">${rooms.map(r => `<option ${r === guess ? "selected" : ""}>${esc(r)}</option>`).join("")}</optgroup>`).join("")}</select></span>`;
 }
 function contactPickers(m, f, i){
@@ -2896,7 +2954,7 @@ function openFileAllToComp(id){
 // When every attachment on a new email has been filed, move the email to Done
 async function autoDone(id){
   const m = data.inbox.find(x => x.id === id);
-  if(m && m.status === "new" && (m.files || []).length && m.files.every(f => f.filed)){ await updRec(m, {status: "done"}); await loadAll(); toast("All attachments filed, so the email moved to Done."); }
+  if(m && m.status === "new" && (m.files || []).length && m.files.every(f => f.filed) && ideaLinks(m).every(u => (m.savedLinks || []).includes(u))){ await updRec(m, {status: "done"}); await loadAll(); toast("All attachments filed, so the email moved to Done."); }
 }
 async function fileFromInbox(id, idx){
   const m = data.inbox.find(x => x.id === id); if(!m) return;
@@ -3613,6 +3671,7 @@ document.addEventListener("click", e => {
   if(e.target.closest("[data-photodelsel]")){ deletePhotos([...photoPicked]).then(() => { if(!photoPicked.size){ photoSelect = false; render(); } }).catch(() => toast("Couldn't delete. Try again.")); return; }
   if(e.target.closest("[data-stop]")) return;
   const v = e.target.closest("[data-view]");
+  if(v && !allowedView(v.dataset.view)) return;
   if(v){ lbClose(); ideaRoom = null; ideaFilter = "All"; view = v.dataset.view; compareTrade = null; compDetail = null; photoSelect = false; photoPicked.clear(); render(); window.scrollTo(0, 0); return; }
   const cmpB = e.target.closest("[data-compare]");
   if(cmpB){ compareTrade = cmpB.dataset.compare || null; render(); window.scrollTo(0, 0); return; }
@@ -3679,6 +3738,8 @@ document.addEventListener("click", e => {
   if(fi2){ fileFromInbox(fi2.dataset.filein, +fi2.dataset.idx).catch(() => toast("Couldn't file it. Try again.")); return; }
   const iac = e.target.closest("[data-inboxcomp]");
   if(iac){ openFileAllToComp(iac.dataset.inboxcomp); return; }
+  const sl = e.target.closest("[data-savelink]");
+  if(sl){ sl.disabled = true; saveLinkIdea(sl.dataset.savelink, +sl.dataset.j).catch(() => { sl.disabled = false; toast("Couldn't save. Try again."); }); return; }
   const ic = e.target.closest("[data-inboxconv]");
   if(ic){ inboxToConversation(ic.dataset.inboxconv).catch(() => toast("Couldn't save. Try again.")); return; }
   const idn = e.target.closest("[data-inboxdone]");
@@ -3736,6 +3797,7 @@ document.addEventListener("change", e => {
   if(e.target.id === "compUpload"){ const fl = [...e.target.files]; e.target.value = ""; handleCompUpload(fl).catch(() => toast("Something went wrong uploading. Try again.")); return; }
   if(e.target.id === "compSort"){ compSort = e.target.value; render(); return; }
   if(e.target.id === "quoteUpload"){ const fl = [...e.target.files]; e.target.value = ""; handleQuoteUpload(fl).catch(() => toast("Something went wrong uploading. Try again.")); return; }
+  if(e.target.id === "navSelect" && !allowedView(e.target.value)) return;
   if(e.target.id === "navSelect"){ view = e.target.value; compareTrade = null; compDetail = null; photoSelect = false; photoPicked.clear(); render(); window.scrollTo(0, 0); return; }
   if(e.target.id === "invUpload"){ const fl = e.target.files; handleInvoiceUpload(fl).catch(() => toast("Something went wrong uploading. Try again.")); }
 });
